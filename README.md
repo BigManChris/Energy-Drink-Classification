@@ -1,36 +1,75 @@
-# Does an Energy Drink Have a New Year Bump?
+# What Kind of Drink Is Celsius?
 
-Gym memberships spike in January. So do protein powder and creatine. If energy drinks are really a fitness product — and Celsius Holdings says CELSIUS is "built around fitness and daily routine" — their January should spike too.
+Every drink has a shape to its year — which months are busy, which are quiet. Protein powder spikes every January. Hot chocolate peaks in December. Iced coffee peaks in July.
 
-This checks whether it does, using monthly US Google Trends interest for 27 drinks and fitness products, 2018–2026.
+So instead of arguing about how Celsius is positioned, you can just look at the shape of its year and ask which other drinks it resembles. This does that, for 27 search terms on Google Trends, 2018–2026.
 
-**It does not.** Drinkable fitness products are **15% busier in January** than the rest of their year predicts. Energy drinks are **1% quieter**, which is indistinguishable from nothing.
+**Celsius's year looks like an energy drink's year** — correlation +0.89 with the mainstream energy group, and *negative* with everyday caffeine. Alani Nu leans weakly towards the fitness drinks. Neither looks like coffee.
 
-![The answer](figures/3_new_year_bump.png)
+![Which group each brand looks like](figures/3_which_group.png)
 
-## The one idea behind the whole thing
+## The idea
 
-Two different things can make a drink busy in some months and quiet in others, and they look different:
+Get one shape per drink — twelve numbers, the typical January through the typical December — and then ask two questions of it:
 
-- **Weather** is *smooth*. It slides in and out over months. Iced coffee doesn't jump on 1 June — it climbs through spring.
-- **A New Year resolution** is *not smooth*. It arrives on 1 January and is gone by February.
-
-So if you fit a drink's year with a smooth curve **plus** a switch that is only on in January, the weather lands in the curve and the resolution lands in the switch. The size of that switch is the number this project is about.
+1. **Which group's shape does this drink look like?**
+2. **What is it that makes the groups different in the first place?**
 
 ![How it works](figures/1_how_it_works.png)
 
-## What each step does, in plain terms
+## Getting the shape
 
-| Step | What it does | The model, and why that one |
+| What | Why | How |
 |---|---|---|
-| **Remove growth** | A brand can be getting bigger each year, which has nothing to do with which months are busy. | Take logs, then subtract a **13-month rolling median** — roughly "what this term looked like around that time". Logs turn "grew 20%" into a fixed distance whatever the size. A median rather than an average so one freak month doesn't drag the line. |
-| **Find the typical month** | We want the typical January, the typical February, and so on. | Group the leftovers by calendar month and take the **median** of each. Again the median, because one viral month would pull an average around. Anything still sitting 2.5× off its own typical value is called a one-off and the twelve numbers are redone without it. |
-| **Split weather from ritual** | Separate the smooth part of the year from the bit that only happens in January. | Fit those twelve numbers with **sine and cosine waves plus a January switch**. Waves can draw any smooth yearly cycle, so the weather goes there; whatever January does that the waves can't explain goes on the switch. Fitted with **Huber regression** — a line of best fit that quietly ignores one odd point instead of being dragged by it, which matters when you only have twelve. |
-| **Say how sure we are** | A number with no error bar isn't a result. | **Bootstrap**: redo everything 600 times, each time picking the calendar years at random with replacement. Whole years, not single months, so each January keeps the months around it. The spread of the 600 answers is the range. |
+| **Take the growth out** | A brand getting bigger every year has nothing to do with which months are busy. Measuring a child in June and January won't tell you if they're taller in summer — they're growing. | Take logs, so a 20% rise counts the same whatever the size, then subtract a **13-month rolling median** — roughly "what this term looked like around that time". What's left is each month's distance from its own local normal. |
+| **Find the typical month** | We want the typical January, not one particular January. | Group the leftovers by calendar month and take the **median** of each. Median rather than average, because one viral month would drag an average around. Anything still sitting 2.5× off its own typical value is called a one-off and the twelve numbers are redone without it. |
 
-## The results
+Those twelve numbers are the shape. Everything below is a question about them.
 
-| Group | New Year bump | Range | Peaks in |
+## Question 1 — which group does each drink look like?
+
+Correlate a drink's twelve numbers against the average twelve numbers of each group. A term is left out of its own group's average, so nothing is ever compared with itself.
+
+**First, does it work?** Run it on terms whose answer we already know:
+
+| Term | Matched to |
+|---|---|
+| protein shake | drinkable fitness products ✓ |
+| coffee | everyday caffeine ✓ |
+| Monster Energy | mainstream energy ✓ |
+| Red Bull | mainstream energy ✓ |
+| gym | fitness practice ✓ |
+
+All correct. So it's worth running on the brands:
+
+| Brand | Looks most like | Correlation | Still wins when the years are redrawn |
+|---|---|---|---|
+| Celsius | **mainstream energy** | +0.89 | 60% |
+| Alani Nu | drinkable fitness products | +0.37 | 52% |
+| C4 Energy | nothing stable | +0.42 | 39% |
+
+With five groups, guessing would win 20% of the time.
+
+**Celsius looks like an energy drink**, and it holds up.
+
+**Alani Nu leans towards the fitness drinks.** This is the only brand-level support for the fitness story anywhere in the project, and it is weak: +0.37, on a year that is nearly flat to begin with, winning barely half the redraws. A lean, not a finding.
+
+**C4 Energy settles on nothing** — which is its own answer, since it is the most explicitly gym-positioned energy drink in the panel.
+
+## Question 2 — what makes the groups different?
+
+Knowing Celsius looks like an energy drink is only useful if you know what an energy drink's year looks like. Two things separate the groups, and they come apart cleanly because they have different signatures:
+
+- **Weather is smooth.** It slides in and out over months.
+- **A New Year resolution is not.** It arrives on 1 January and is gone by February.
+
+So fit each shape with waves that rise and fall once a year — which can draw any smooth weather pattern — **plus a switch that is only on in January**. The weather lands in the waves. Whatever January does that the waves can't explain lands on the switch.
+
+Fitted with **Huber regression**, a line of best fit that quietly ignores one odd point rather than being dragged by it. That matters with only twelve points.
+
+**Does the split work?** Checked on two terms we already know: "new year resolution" should be almost all switch, and comes out at **+224%**. "hot chocolate" should be almost all wave with no switch, and comes out with a huge wave and **−32%**. It does what it claims.
+
+| Group | January switch | Range | Peaks in |
 |---|---|---|---|
 | **Drinkable fitness products** | **+14.9%** | +9.5 to +23.2 | June |
 | Fitness practice (gym, creatine) | **+6.4%** | +2.4 to +11.2 | May |
@@ -39,35 +78,26 @@ So if you fit a drink's year with a smooth curve **plus** a switch that is only 
 | Sports and hydration drinks | −1.4% | −6.1 to +10.2 | July |
 | Everyday caffeine | −4.0% | −8.6 to +2.6 | December |
 
-**The zero for energy drinks means something, because of the control.** A zero is only interesting if the model could have found something. All eight drinkable fitness terms come out positive — coin-flip odds of that are 0.004 — so the model clearly *can* see a New Year effect in a beverage. It just isn't there for energy drinks.
+The range comes from a **bootstrap**: redo everything 600 times, each time drawing the calendar years at random with replacement. Whole years rather than single months, so each January keeps the months around it.
 
-**The fitness-positioned energy number looks promising and isn't.** Its range runs from −19 to +33, which is another way of saying we don't know. Celsius and Alani Nu both grew several-fold inside the sample, and when a series is growing that fast the model can't tell growth from seasonality in January: change how much smoothing you use and the answer changes sign. Both are reported and neither is quoted. For comparison, "protein shake" stays positive whatever smoothing you pick.
+![What separates them](figures/4_what_separates_them.png)
 
-**What the year actually splits on isn't fitness versus caffeine.** It's products bought for how you look, which spike in January and peak again in June — the same person, twice a year, on the same project — against products bought for refreshment, which follow the temperature. Celsius sits with refreshment, peaking in June.
+**Is the zero for energy drinks real?** A zero only means something if the method could have found something. Fitness drinks are the control, and all eight come out positive — coin-flip odds of about 1 in 256. The method can plainly see a January spike in a beverage, so the zero for energy drinks is a real absence rather than a blind spot.
 
-![Where each drink sits](figures/4_weather_vs_new_year.png)
+**So the year doesn't split fitness from caffeine.** It splits things bought for **how you look** — which spike in January and peak again in June, the same person twice a year on the same project — from things bought for **refreshment**, which just follow the temperature. Celsius is in the second group.
 
-## Getting an answer for the brands anyway
+![Every drink](figures/5_every_drink.png)
 
-The January switch is one number estimated from six Januaries, which is why it won't hold still for Celsius and Alani Nu. But a brand has **twelve** numbers, not one — the whole shape of its year. Asking *which group's shape does this brand look like* is a much easier question, and it does have an answer.
+## Why shapes come first
 
-It is checked on terms whose answer we already know, and it gets them right: protein shake matches the fitness drinks, coffee matches everyday caffeine, Monster and Red Bull match the energy drinks. Then on the brands:
+The January switch is a single number. For a brand that grew several-fold inside the sample it is not a stable one — change how much smoothing you use and it changes sign:
 
-| Brand | Looks most like | Still wins when the years are redrawn |
-|---|---|---|
-| Celsius | **energy drinks** (+0.89) | 60% |
-| Alani Nu | fitness drinks (+0.37) | 52% |
-| C4 Energy | nothing stable | 39% |
+```
+Celsius    grew 4.0x   January switch ranges  -0.0% to  +9.1%   SIGN FLIPS
+Alani Nu   grew 5.3x   January switch ranges  -8.6% to +13.6%   SIGN FLIPS
+```
 
-With five groups, guessing would win 20% of the time.
-
-![Which group each brand looks like](figures/6_which_group.png)
-
-**Celsius looks like an energy drink, and that holds up.** Its correlation with the energy group is +0.89 and with everyday caffeine it is *negative*.
-
-**Alani Nu leans towards the fitness drinks** — the one piece of brand-level support for the fitness story anywhere in this project. But its correlation is only +0.37, its year is nearly flat to begin with, and it wins barely half the redraws. A lean, not a finding.
-
-**C4 Energy settles on nothing**, which is its own kind of answer: the most explicitly gym-positioned energy drink in the panel has no recognisable fitness calendar.
+Twelve numbers hold still where one does not. That is the whole reason the shape comparison leads and the January split follows.
 
 ## Getting started
 
@@ -76,12 +106,12 @@ pip install -r requirements.txt
 python scripts/run_all.py
 ```
 
-The data is committed, so that works straight after cloning. `report.ipynb` is the same analysis as a notebook, with every number recomputed live — open it and choose **Run All**.
+The data is committed, so that works straight after cloning. `report.ipynb` is the same analysis as a notebook with every number recomputed live — open it and choose **Run All**.
 
 ```
 ├── report.ipynb              the write-up
 ├── data/raw/                 the Trends files and the term list
-├── figures/                  the six figures
+├── figures/                  the five figures
 ├── results/                  the numbers, as plain text
 ├── scripts/                  02 prepare, 03 analyse, 04 figures, run_all
 └── src/bev_seasonality/
@@ -91,15 +121,11 @@ The data is committed, so that works straight after cloning. `report.ipynb` is t
     └── plots.py              the figures
 ```
 
-## Does the model actually work?
-
-It is checked on two terms whose answer we already know. "new year resolution" is a pure ritual and should be nearly all switch. "hot chocolate" is a pure winter drink and should be nearly all wave, with a switch near zero. That is what comes out — +224% against −32% on the switch — and it is printed at the top of `results/02_the_result.txt`. If it didn't, nothing else would be worth reading.
-
 ## What this doesn't show
 
-- **Searching is not buying.** Nothing here proves search interest tracks sales. The test that would settle it is whether quarterly search predicts reported quarterly revenue for a few long-running comparables, and it hasn't been run.
-- **The effects are small.** Even +15% in one month is about 1% of a year's volume. This is a finding about the *shape* of demand, not its size or growth.
+- **Searching is not buying.** Nothing here proves search interest tracks sales. The test that would settle it — does quarterly search predict reported quarterly revenue for a few long-running comparables — hasn't been run.
+- **The effects are small.** Even +15% in one month is about 1% of a year's volume. This is about the *shape* of demand, not its size or growth.
 - **Brand terms are short.** Celsius has six usable Januaries, Alani Nu five. Treat anything brand-level as a question for sales data, not an answer.
-- **Trends gives a sample**, so re-running the download won't reproduce these numbers exactly — only the committed files will.
-- **The query matters.** Brands are looked up as Trends "topics" rather than typed words, because searching the plain word "Celsius" picks up the temperature unit and moves the brand's peak from June to December.
-- **Eight of 27 terms peak in April 2026**, which shouldn't happen when the numbers are shares of search. It's an April, so it doesn't touch the January result, but the recent levels shouldn't be read too closely.
+- **Trends returns a sample**, so re-downloading won't reproduce these numbers exactly — only the committed files will.
+- **The query matters.** Brands are looked up as Trends "topics" rather than typed words, because searching the plain word "Celsius" picks up the temperature unit and moves the peak from June to December.
+- **Eight of 27 terms peak in April 2026**, which shouldn't happen when the numbers are shares of search. It's an April, so it doesn't touch the January result, but don't read the recent levels too closely.

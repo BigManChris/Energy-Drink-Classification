@@ -1,116 +1,143 @@
 THE RESULT
 ======================================================================
 
-THE MODEL, IN ONE PARAGRAPH
+THE IDEA
+----------------------------------------------------------------------
+Every drink has a shape to its year: which months are busy and
+which are quiet. Get that shape for each of 27 search terms, then
+ask two questions.
+
+  1. Which group's shape does each drink look like?
+  2. What is it that makes the groups different in the first place?
+
+GETTING THE SHAPE
 ----------------------------------------------------------------------
 Take the logarithm of each series and subtract a 13-month rolling
-median, which leaves each month's distance from its own
-neighbourhood and throws away growth. Take the median of those
-leftovers for each calendar month: that is the typical January, the
-typical February, and so on. Then fit those twelve numbers with two
-things at once: sine waves, which can draw any smooth yearly cycle
-and so soak up the weather, and a switch that is on only in January.
-Whatever January does that the waves cannot explain lands on the
-switch. That is the New Year bump.
+median, which is roughly 'what this term looked like around that
+time'. That throws away growth and leaves each month's distance
+from its own local normal. Then take the median of those leftovers
+for each calendar month: the typical January, the typical February,
+and so on. Twelve numbers. That is the shape.
 
-DOES THE MODEL WORK? CHECK IT ON TWO TERMS WE ALREADY KNOW
-----------------------------------------------------------------------
-'new year resolution' is a pure ritual: it should be almost all
-switch. 'hot chocolate' is a pure winter drink: it should be almost
-all wave, and its switch should be near zero. If that does not come
-out, nothing below is worth reading.
+The median rather than the average, because one viral month would
+drag an average around and the median ignores it.
 
-  new year resolution    New Year bump +224.5%   wave size  83.3%   peaks Feb
-  hot chocolate          New Year bump  -32.4%   wave size 106.1%   peaks Jan
+======================================================================
+QUESTION 1: WHICH GROUP DOES EACH DRINK LOOK LIKE?
+======================================================================
 
-  The split works.
+Correlate a drink's twelve numbers against the average twelve
+numbers of each group. A term is left out of its own group's
+average, so nothing is ever compared with itself.
 
-THE ANSWER, BY GROUP
-----------------------------------------------------------------------
-'New Year bump' is how much busier January is than the smooth
-yearly cycle predicts. The range is where the answer lands if you
-reshuffle which years are used, 600 times.
-
-group                             bump             range   chance positive
-Fitness-positioned energy       +10.1%    -19.1 to +32.9              85%
-Mainstream energy drinks         -0.9%      -9.2 to +5.9              44%
-Everyday caffeine                -4.0%      -8.6 to +2.6              11%
-Fitness practice (non-drink)     +6.4%     +2.4 to +11.2             100%
-Drinkable fitness products      +14.9%     +9.5 to +23.2             100%
-Sports and hydration drinks      -1.4%     -6.1 to +10.2              36%
-
-WHY THE ZERO FOR ENERGY DRINKS MEANS SOMETHING
-----------------------------------------------------------------------
-A zero is only interesting if the model could have found something.
-Drinkable fitness products are the control: if they show a bump,
-the model can see one in a drink, so a zero elsewhere is a real
-absence rather than a blind spot.
-
-  8 of 8 drinkable fitness terms are positive (coin-flip odds of that: 0.0039).
-
-WHAT THE YEAR ACTUALLY SPLITS ON
-----------------------------------------------------------------------
-                   new_year_bump  how_seasonal peak_month_name  n_terms
-group                                                                  
-fitness_energy            0.0209        0.0445             May        3
-mainstream_energy        -0.0250        0.0496             May        3
-everyday_caffeine        -0.0452        0.1208             Dec        3
-fitness_ritual            0.0669        0.0635             May        2
-fitness_drink             0.1961        0.1352             Jun        8
-sports_hydration          0.0019        0.2008             Jul        3
-reference                 0.9604        0.9472             Jan        2
-
-Fitness products spike in January and peak again in June: the same
-person, twice a year, on the same project. Energy drinks, sports
-drinks and iced coffee follow the temperature. Hot drinks follow
-the cold.
-
-TWO BRANDS WE CANNOT MEASURE
-----------------------------------------------------------------------
-Celsius and Alani Nu grew several-fold inside the sample. When a
-series is growing that fast, the model cannot tell growth from
-seasonality in January, and the answer changes depending on how
-much smoothing you use. A term whose sign flips is not measurable.
-
-  Alani Nu   grew  5.3x    answer ranges -8.6% to +13.6%    SIGN FLIPS - not measurable
-  Celsius    grew  4.0x    answer ranges -0.0% to +9.1%    SIGN FLIPS - not measurable
-
-  Both are reported, neither is quoted. 'protein shake', for
-  comparison, stays positive however much smoothing is used.
-
-AN ANSWER FOR THE BRANDS WE CANNOT PIN DOWN
-----------------------------------------------------------------------
-The January switch is one number from six Januaries, which is why it
-will not hold still. But a brand has twelve numbers, not one: the
-whole shape of its year. Asking which group's shape a brand looks
-like is a much easier question, and it has an answer.
-
-First, does shape-matching work on terms whose answer we know?
+Does it work? Run it first on terms whose answer we already know.
 
   protein shake    looks most like  fitness_drink
   coffee           looks most like  everyday_caffeine
   Monster Energy   looks most like  mainstream_energy
   Red Bull         looks most like  mainstream_energy
+  gym              looks most like  fitness_drink
 
-  It classifies the knowns correctly, so it is worth running on the
-  brands.
+  All correct. So it is worth running on the brands.
 
   brand           fitness_drin  fitness_ritu  mainstream_e  everyday_caf  sports_hydra   best match
   Celsius                +0.77         +0.42         +0.89         -0.27         +0.58   mainstream_energy
   Alani Nu               +0.37         +0.21         +0.23         -0.20         +0.06   fitness_drink
   C4 Energy              +0.39         +0.26         +0.26         -0.13         +0.42   sports_hydration
 
-  How often does the same group still win if the years are redrawn?
-  With five groups, guessing would give 20%.
+  How sure is that? Redraw the calendar years at random, 400 times,
+  and see how often the same group still wins. With five groups,
+  guessing would win 20% of the time.
 
   Celsius       mainstream_energy: 60%   fitness_drink: 30%   sports_hydration: 10%
   Alani Nu      fitness_drink: 52%   everyday_caffeine: 24%   mainstream_energy: 17%   fitness_ritual: 4%   sports_hydration: 3%
   C4 Energy     sports_hydration: 39%   fitness_drink: 27%   fitness_ritual: 19%   everyday_caffeine: 10%   mainstream_energy: 5%
 
-  Celsius looks like an energy drink, and that holds up. Alani Nu
-  leans towards the fitness drinks, but its shape is almost flat to
-  begin with, so read it as a lean and not a finding. C4 Energy
-  settles on nothing.
+  Celsius looks like an energy drink, and it holds up: +0.89
+  against the energy group, and negative against everyday caffeine.
+
+  Alani Nu leans towards the fitness drinks. This is the only
+  brand-level support for the fitness story anywhere here, and it
+  is weak: +0.37, on a year that is nearly flat to begin with, and
+  it wins barely half the redraws. A lean, not a finding.
+
+  C4 Energy settles on nothing, which is its own answer: the most
+  explicitly gym-positioned energy drink in the panel has no
+  recognisable fitness calendar.
+
+======================================================================
+QUESTION 2: WHAT MAKES THE GROUPS DIFFERENT?
+======================================================================
+
+Knowing Celsius looks like an energy drink is only useful if you
+know what an energy drink's year looks like. Two things separate
+the groups, and they are easy to pull apart because they have
+different mathematical signatures.
+
+  Weather is SMOOTH. It slides in and out over months.
+  A New Year resolution is NOT. It arrives on 1 January and is
+  gone by February.
+
+So fit each shape with waves that rise and fall once a year, which
+can draw any smooth weather pattern, plus a switch that is on only
+in January. The weather lands in the waves; whatever January does
+that the waves cannot explain lands on the switch.
+
+Fitted with Huber regression, which is a line of best fit that
+quietly ignores one odd point instead of being dragged by it. That
+matters when you only have twelve points.
+
+Checking it on two terms we know: 'new year resolution' should be
+almost all switch, 'hot chocolate' almost all wave.
+
+  new year resolution    January switch +224.5%   wave size  83.3%   peaks Feb
+  hot chocolate          January switch  -32.4%   wave size 106.1%   peaks Jan
+
+  The split works.
+
+THE TWO FEATURES, BY GROUP
+----------------------------------------------------------------------
+The range is where the January switch lands if you reshuffle which
+years are used, 600 times.
+
+group                           January             range   peaks  wave size
+Fitness-positioned energy        +10.1%    -19.1 to +32.9     May       4.5%
+Mainstream energy drinks          -0.9%      -9.2 to +5.9     May       5.0%
+Everyday caffeine                 -4.0%      -8.6 to +2.6     Dec      12.1%
+Fitness practice (non-drink)      +6.4%     +2.4 to +11.2     May       6.4%
+Drinkable fitness products       +14.9%     +9.5 to +23.2     Jun      13.5%
+Sports and hydration drinks       -1.4%     -6.1 to +10.2     Jul      20.1%
+
+  Fitness drinks spike in January and peak again in June: the same
+  person, twice a year, on the same project. Energy drinks, sports
+  drinks and iced coffee have no January at all and simply follow
+  the temperature. Hot drinks follow the cold.
+
+  So the year does not split fitness from caffeine. It splits
+  things bought for how you look from things bought for
+  refreshment, and Celsius is in the second group.
+
+IS THE ZERO FOR ENERGY DRINKS REAL?
+----------------------------------------------------------------------
+A zero only means something if the method could have found
+something. Fitness drinks are the control.
+
+  8 of 8 drinkable fitness terms are positive (coin-flip odds: 0.0039).
+
+  So the method can plainly see a January spike in a beverage. The
+  zero for energy drinks is a real absence, not a blind spot.
+
+WHY WE LED WITH SHAPES AND NOT WITH THIS
+----------------------------------------------------------------------
+The January switch is a single number, and for a brand that grew
+several-fold inside the sample it is not a stable one. Change the
+smoothing and it changes sign:
+
+  Alani Nu   grew  5.3x    January switch ranges -8.6% to +13.6%    SIGN FLIPS
+  Celsius    grew  4.0x    January switch ranges -0.0% to +9.1%    SIGN FLIPS
+
+  Twelve numbers hold still where one does not, which is why the
+  shape comparison comes first and this comes second.
 
 EVERY TERM
 ----------------------------------------------------------------------

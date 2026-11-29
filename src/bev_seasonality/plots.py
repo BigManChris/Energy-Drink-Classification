@@ -68,19 +68,17 @@ def fig_how_it_works(path):
               "(removes growth, leaves the seasonal wiggle)", False,
               C.GROUP_COLORS["mainstream_energy"]),
              ("median wiggle for each calendar month\n"
-              "(the typical January, February, ...)", False,
-              C.GROUP_COLORS["mainstream_energy"]),
-             ("fit waves + a January switch", False,
-              C.GROUP_COLORS["fitness_energy"])]
-    outputs = [("size and timing of the waves\n= the weather",
-                C.GROUP_COLORS["everyday_caffeine"]),
-               ("the January switch\n= the New Year bump",
+              "= the shape of that drink's year, in 12 numbers", False,
+              C.GROUP_COLORS["mainstream_energy"])]
+    outputs = [("compare shapes\nwhich group does this drink\nlook like?",
+                C.GROUP_COLORS["fitness_energy"]),
+               ("split each shape into\nwaves + a January switch\nwhat makes the groups differ?",
                 C.GROUP_COLORS["fitness_drink"])]
 
-    W, H = 7.0, 5.6
+    W, H = 7.2, 5.4
     fig, ax = plt.subplots(figsize=(W, H))
     ax.set_xlim(0, 10); ax.set_ylim(0, 10 * H / W); ax.axis("off"); ax.grid(False)
-    cx, w, h, gap = 5.0, 6.8, 1.0, 0.44
+    cx, w, h, gap = 5.0, 6.8, 1.0, 0.5
     y = ax.get_ylim()[1] - 0.9
     for label, is_input, colour in steps:
         ax.add_patch(mpatches.FancyBboxPatch(
@@ -95,9 +93,9 @@ def fig_how_it_works(path):
         y -= h + gap
 
     top = y + gap - 0.05
-    ow, oh = 4.4, 1.0
-    ytop = top - 0.58
-    for dx, (label, colour) in zip((-2.4, 2.4), outputs):
+    ow, oh = 4.5, 1.5
+    ytop = top - 0.62
+    for dx, (label, colour) in zip((-2.45, 2.45), outputs):
         ax.annotate("", xy=(cx + dx, ytop + 0.02), xytext=(cx, top - 0.03),
                     arrowprops=dict(arrowstyle="-|>", lw=1.2, color=C.INK_SOFT))
         ax.add_patch(mpatches.FancyBboxPatch(
@@ -106,7 +104,8 @@ def fig_how_it_works(path):
             edgecolor=colour, facecolor=colour))
         ax.text(cx + dx, ytop - oh / 2, label, ha="center", va="center",
                 fontsize=8.5, color="white", fontweight="bold")
-    ax.set_title("How the model splits a drink's year", loc="left", pad=12)
+    ax.set_title("One shape per drink, then two questions about it",
+                 loc="left", pad=12)
     fig.savefig(path); plt.close(fig)
 
 
@@ -129,7 +128,7 @@ def fig_group_shapes(shapes, terms, groups, path):
     ax.set_xticks(x, C.MONTH_NAMES); ax.set_xlim(0.6, 16.5)
     ax.legend(loc="upper right")
     _tidy(ax, ylabel="busier (+) or quieter (−) than usual, %",
-          title="What each group's year looks like once growth is removed")
+          title="The shape of each group's year, once growth is removed")
     fig.savefig(path); plt.close(fig)
 
 
@@ -152,7 +151,7 @@ def fig_new_year_bump(conf, path):
     ax.set_yticks(y, labels, color=C.INK)
     ax.xaxis.grid(True); ax.yaxis.grid(False); ax.margins(x=0.16)
     _tidy(ax, xlabel="how much busier January is than the waves predict, %",
-          title="Fitness drinks have a New Year bump. Energy drinks do not.")
+          title="What separates the groups: a January spike, or none")
     fig.savefig(path); plt.close(fig)
 
 
@@ -167,7 +166,7 @@ def fig_map(results, path):
     ax.axhline(0, lw=0.9, color=C.INK); ax.axvline(0, lw=0.9, color=C.INK)
     _tidy(ax, xlabel="peaks in winter  ←       →  peaks in summer",
           ylabel="New Year bump, %",
-          title="Where each drink sits: weather on one axis, New Year on the other")
+          title="Every drink: when it peaks, and whether January is special")
     ax.legend(loc="lower right", fontsize=7.5)
     ax.margins(x=0.12, y=0.10)
     _repel(ax, results["summer_or_winter"] * 100,
