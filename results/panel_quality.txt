@@ -1,53 +1,61 @@
-ARTICLE QUALITY AND INCLUSION
+TERM QUALITY AND INCLUSION
 ==============================================================================
 
-sample 2018-01 to 2026-10  (106 months, 37 articles)
-inclusion filter: n_months >= 48 and median views/day >= 30.0
-short-sample tier (reported separately): n_months >= 20
+sample 2018-01 to 2026-10, geo US (106 months, 31 terms)
 
-                                   group               role  n_months  median_vpd first_month  included
-article                                                                                                
-Caffeine               everyday_caffeine           analysis       106     2409.23     2018-01      True
-Coffee                 everyday_caffeine           analysis       106     3126.82     2018-01      True
-Espresso               everyday_caffeine           analysis       106     1251.23     2018-01      True
-Iced coffee            everyday_caffeine           analysis       106      220.48     2018-01      True
-Instant coffee         everyday_caffeine           analysis       106      364.97     2018-01      True
-Starbucks              everyday_caffeine           analysis       106     4111.73     2018-01      True
-Tea                    everyday_caffeine           analysis       106     2091.00     2018-01      True
-Celsius Holdings          fitness_energy           analysis        32      430.30     2024-03     False
-Bodybuilding              fitness_ritual           analysis       106     1011.03     2018-01      True
-Creatine                  fitness_ritual           analysis       106     1691.34     2018-01      True
-CrossFit                  fitness_ritual           analysis       106      809.18     2018-01      True
-Dieting                   fitness_ritual           analysis       106      175.02     2018-01      True
-Gym                       fitness_ritual           analysis       106      371.24     2018-01      True
-Marathon                  fitness_ritual           analysis       106     1930.21     2018-01      True
-Physical fitness          fitness_ritual           analysis       106      939.35     2018-01      True
-Pre-workout               fitness_ritual           analysis       103      131.97     2018-04      True
-Protein supplement        fitness_ritual           analysis       106       25.87     2018-01     False
-Running                   fitness_ritual           analysis       106      787.58     2018-01      True
-Strength training         fitness_ritual           analysis       106      543.72     2018-01      True
-Treadmill                 fitness_ritual           analysis       106      253.71     2018-01      True
-Whey protein              fitness_ritual           analysis       106      668.21     2018-01      True
-Yoga                      fitness_ritual           analysis       106     2987.81     2018-01      True
-Bang Energy            mainstream_energy           analysis        52      198.08     2022-07      True
-Energy drink           mainstream_energy           analysis       106      625.56     2018-01      True
-Monster Energy         mainstream_energy           analysis       106     1389.57     2018-01      True
-Prime (drink)          mainstream_energy           analysis        47     1530.42     2022-12     False
-Red Bull               mainstream_energy           analysis       106     3035.21     2018-01      True
-Rockstar Energy        mainstream_energy           analysis       106        3.32     2018-01     False
-Air conditioning               reference        factor_heat       106     1493.46     2018-01      True
-Hot chocolate                  reference           analysis       106      334.73     2018-01      True
-New Year's resolution          reference  factor_resolution       106       67.56     2018-01      True
-Swimming pool                  reference           analysis       106      763.80     2018-01      True
-Coca-Cola                    soft_drinks           analysis       106     6319.69     2018-01      True
-Diet Coke                    soft_drinks           analysis       106      449.04     2018-01      True
-Gatorade                     soft_drinks           analysis       106     1111.44     2018-01      True
-Lemonade                     soft_drinks           analysis       106      440.85     2018-01      True
-Pepsi                        soft_drinks           analysis       106     2404.29     2018-01      True
+A Trends value is a share of searches within its own month, so no
+days-in-month correction and no platform traffic index are applied.
+Each series is rescaled to 100 at its own maximum and rounded, so a
+series starts at the first month after which a 7-month rolling
+median stays above 10; at least 48 months must remain.
+Reference and entity-check terms are exempt from the level trim: they
+are spiky or deliberately contaminated by construction.
 
-included: 33
-excluded: ['Celsius Holdings', 'Rockstar Energy', 'Prime (drink)', 'Protein supplement']
+                                      group query_type  n_months_raw  n_months_used first_used  median_level  included
+term                                                                                                                  
+Celsius [keyword]              entity_check    keyword           106            106    2018-01          61.5      True
+Monster [keyword]              entity_check    keyword           106            106    2018-01          45.5      True
+Red Bull [generic topic]       entity_check      topic            95             95    2018-03          22.0      True
+Red Bull [keyword]             entity_check    keyword           106            106    2018-01          43.5      True
+coffee                    everyday_caffeine    keyword           106            106    2018-01          52.0      True
+iced coffee               everyday_caffeine    keyword           106            106    2018-01          50.5      True
+starbucks                 everyday_caffeine    keyword           106            106    2018-01          63.5      True
+Myprotein                     fitness_drink      topic           101             90    2019-05          33.0      True
+Optimum Nutrition             fitness_drink      topic           101            101    2018-06          27.0      True
+Pre-workout                   fitness_drink      topic           103            103    2018-04          62.0      True
+Premier Protein               fitness_drink      topic            99             99    2018-08          38.0      True
+bcaa                          fitness_drink    keyword           106            106    2018-01          46.5      True
+protein powder                fitness_drink    keyword           106            106    2018-01          22.5      True
+protein shake                 fitness_drink    keyword           106            106    2018-01          28.5      True
+whey protein                  fitness_drink    keyword           106            106    2018-01          15.5      True
+Alani Nu                     fitness_energy      topic            72             64    2021-07          14.0      True
+C4 Energy                    fitness_energy      topic            54             54    2022-05          36.0      True
+Celsius                      fitness_energy      topic            90             74    2020-09          52.0      True
+Ghost Energy                 fitness_energy      topic             2              0                     94.5     False
+Creatine                     fitness_ritual      topic           106            106    2018-01          29.0      True
+gym                          fitness_ritual    keyword           106            106    2018-01          66.0      True
+Energy drink              mainstream_energy      topic           106            106    2018-01          40.0      True
+Monster Energy            mainstream_energy      topic           106            106    2018-01          44.0      True
+Red Bull                  mainstream_energy      topic           106            106    2018-01          34.0      True
+hot chocolate                     reference    keyword           106            106    2018-01          11.0      True
+new year resolution               reference    keyword           106            106    2018-01           3.0      True
+Gatorade                   sports_hydration      topic            96             67    2021-04          64.0      True
+LMNT                       sports_hydration      topic            26             26                     70.5     False
+Liquid IV                  sports_hydration      topic            63             63    2021-08          63.0      True
+Powerade                   sports_hydration      topic           106            106    2018-01          49.0      True
+electrolyte drink          sports_hydration    keyword           106             31                      6.0     False
 
-COMMON TRAFFIC INDEX (cross-sectional median of article-relative traffic)
+included: 28 of 31
+dropped:  {'LMNT': 26, 'electrolyte drink': 31, 'Ghost Energy': 0}
+
+SHARED-PEAK DIAGNOSTIC
 ------------------------------------------------------------------------------
-first month 1.303, last month 0.582, change -55.3%
+A Trends value is a share of searches, so unrelated terms should not
+reach their all-time maximum in the same month. Count by month:
+
+2026-04    8
+2026-01    4
+2023-01    2
+2026-03    2
+2026-08    1
+Freq: M

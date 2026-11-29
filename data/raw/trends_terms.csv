@@ -1,0 +1,32 @@
+term,query,query_type,group,role,notes
+Celsius,/g/1jcsn7cc3,topic,fitness_energy,analysis,"drink topic, not the temperature unit"
+Alani Nu,/g/11ql1gms3v,topic,fitness_energy,analysis,"launch curve: grows 5.3x inside the sample"
+C4 Energy,/g/11q9rzbrct,topic,fitness_energy,analysis,explicitly gym-positioned energy drink
+Ghost Energy,/g/11nw482c11,topic,fitness_energy,analysis,"product-level entity, almost no volume"
+Monster Energy,/m/061dl5,topic,mainstream_energy,analysis,
+Red Bull,/m/0gl8r,topic,mainstream_energy,analysis,"drink topic, not the Formula One team"
+Energy drink,/m/0203vw,topic,mainstream_energy,analysis,category term
+coffee,coffee,keyword,everyday_caffeine,analysis,
+iced coffee,iced coffee,keyword,everyday_caffeine,analysis,
+starbucks,starbucks,keyword,everyday_caffeine,analysis,
+Creatine,/m/01wyhy,topic,fitness_ritual,analysis,fitness practice rather than a drink
+gym,gym,keyword,fitness_ritual,analysis,fitness practice rather than a drink
+Pre-workout,/g/11hd9kjby6,topic,fitness_drink,analysis,
+protein powder,protein powder,keyword,fitness_drink,analysis,
+protein shake,protein shake,keyword,fitness_drink,analysis,
+whey protein,whey protein,keyword,fitness_drink,analysis,
+bcaa,bcaa,keyword,fitness_drink,analysis,
+Optimum Nutrition,/g/113mwb0w3,topic,fitness_drink,analysis,
+Myprotein,/g/11c5xvm6tq,topic,fitness_drink,analysis,
+Premier Protein,/g/11cs3v1rw_,topic,fitness_drink,analysis,ready-to-drink protein
+Gatorade,/g/11bc5j59fj,topic,sports_hydration,analysis,
+Powerade,/m/040scs,topic,sports_hydration,analysis,
+Liquid IV,/g/11qfxky2zz,topic,sports_hydration,analysis,
+LMNT,/g/11rzpr9r9q,topic,sports_hydration,analysis,series begins late 2024
+electrolyte drink,electrolyte drink,keyword,sports_hydration,analysis,low volume
+new year resolution,new year resolution,keyword,reference,factor_check,pure ritual series
+hot chocolate,hot chocolate,keyword,reference,factor_check,pure winter series with no ritual
+Red Bull [keyword],red bull,keyword,entity_check,entity,"unresolved: includes the Formula One team"
+Red Bull [generic topic],/m/0ncqpk5,topic,entity_check,entity,"broader Red Bull topic, sparse before 2021"
+Celsius [keyword],celsius,keyword,entity_check,entity,"unresolved: includes the temperature unit"
+Monster [keyword],monster energy,keyword,entity_check,entity,keyword counterpart of the drink topic

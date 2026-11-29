@@ -1,0 +1,55 @@
+LAYER 2a - SEASONAL PROFILES
+==============================================================================
+
+log interest is detrended with a 13-month centred rolling
+median. The seasonal index of a month is the MEDIAN residual for that
+calendar month; a point more than log(2.5) from its own month's index
+is flagged as a spike and the profile re-estimated without it.
+
+The order matters. Taking the median by calendar month first means a
+spike that recurs every year survives as seasonality, while a one-off
+news event does not.
+
+PER-TERM SUMMARY
+------------------------------------------------------------------------------
+                                      group  n_months  n_spikes  amplitude  jan_index  jul_index peak  seasonal_r2
+Celsius [keyword]              entity_check     106.0       0.0     0.3499     0.2522     0.0619  Jan       0.5581
+Monster [keyword]              entity_check     106.0       0.0     0.2984     0.0200    -0.0319  Feb       0.3249
+Red Bull [generic topic]       entity_check      95.0       4.0     0.1449    -0.0080    -0.0480  Feb       0.0928
+Red Bull [keyword]             entity_check     106.0       0.0     0.1376    -0.0907     0.0325  Apr       0.1450
+coffee                    everyday_caffeine     106.0       0.0     0.1232     0.0103     0.0113  Dec       0.2575
+starbucks                 everyday_caffeine     106.0       0.0     0.2807    -0.0220    -0.0067  Dec       0.6897
+iced coffee               everyday_caffeine     106.0       0.0     0.4596    -0.1770     0.2625  Jul       0.6570
+Premier Protein               fitness_drink      99.0       2.0     0.7224     0.3001     0.0366  Jan       0.7269
+protein powder                fitness_drink     106.0       0.0     0.4493     0.1921     0.0524  Jan       0.5620
+protein shake                 fitness_drink     106.0       0.0     0.5109     0.1534     0.0624  Jan       0.7276
+bcaa                          fitness_drink     106.0       0.0     0.3886     0.1408     0.0348  Mar       0.5127
+Optimum Nutrition             fitness_drink     101.0       2.0     0.2998     0.1331     0.0394  Jan       0.3912
+Pre-workout                   fitness_drink     103.0       2.0     0.2945     0.1263     0.0307  Feb       0.4547
+whey protein                  fitness_drink     106.0       2.0     0.4233     0.1222     0.0533  Mar       0.5976
+Myprotein                     fitness_drink      90.0       0.0     0.3531     0.0184     0.0307  Nov       0.2827
+Alani Nu                     fitness_energy      64.0       0.0     0.6131     0.0220    -0.1455  Feb       0.0980
+C4 Energy                    fitness_energy      54.0       0.0     0.4805     0.0043     0.0619  Mar       0.2268
+Celsius                      fitness_energy      74.0       0.0     0.3576    -0.0101     0.0500  Apr       0.3626
+gym                          fitness_ritual     106.0       0.0     0.3124     0.1596     0.0014  Jan       0.7003
+Creatine                     fitness_ritual     106.0       0.0     0.1657     0.0452     0.0193  Apr       0.4008
+Energy drink              mainstream_energy     106.0       0.0     0.2213    -0.0174     0.0540  Apr       0.4073
+Monster Energy            mainstream_energy     106.0       0.0     0.1677    -0.0605     0.0225  Feb       0.1948
+Red Bull                  mainstream_energy     106.0       0.0     0.1780    -0.0952     0.0376  Apr      -0.0110
+new year resolution               reference     106.0       8.0     4.0134     2.8703    -1.1431  Jan       0.9373
+hot chocolate                     reference     106.0       0.0     2.3375     0.7344    -0.7797  Dec       0.9671
+Gatorade                   sports_hydration      67.0       2.0     0.3969    -0.0930     0.1523  Jul       0.5140
+Liquid IV                  sports_hydration      63.0       1.0     0.7621    -0.1206     0.4349  Jul       0.8430
+Powerade                   sports_hydration     106.0       0.0     0.4463    -0.1347     0.2246  Jul       0.8269
+
+GROUP AVERAGE PROFILE (log points x100)
+------------------------------------------------------------------------------
+group                   Jan    Feb    Mar    Apr    May    Jun    Jul    Aug    Sep    Oct    Nov    Dec
+fitness_energy          0.5   16.5    6.0    2.4   -8.1   -1.3   -1.1   13.2    0.5   -2.4   -5.2  -21.2
+mainstream_energy      -5.8    4.1    2.5    6.4    2.3    0.6    3.8   -0.6    0.5    0.6   -5.7   -8.7
+everyday_caffeine      -6.3  -10.2   -7.2   -2.4    4.6    7.1    8.9    8.8    0.4   -7.4    1.5    2.2
+fitness_ritual         10.2    6.5    3.9    2.7    0.2    2.7    1.0   -0.2   -7.6  -11.7   -3.9   -3.8
+fitness_drink          14.8    9.9   12.3    6.1    3.8    6.2    4.3    2.5   -6.2  -14.0  -14.3  -25.3
+sports_hydration      -11.6   -0.9    0.4    1.2    6.2   19.6   27.1   18.5   -0.2  -10.9  -25.7  -23.5
+reference             180.2   13.8  -35.9  -50.3  -58.5  -81.8  -96.1  -88.4  -43.7   -1.3   68.0  194.0
+entity_check            4.3    7.2    2.6    1.8   -1.7   -1.2    0.4   -5.4   -3.8   -0.7   -2.8   -0.7

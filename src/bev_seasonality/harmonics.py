@@ -36,7 +36,30 @@ import numpy as np
 import pandas as pd
 
 from . import config as C
-from .factors import huber_fit
+
+
+def huber_fit(X: np.ndarray, y: np.ndarray, k: float = 1.345,
+              iters: int = 50, tol: float = 1e-9) -> np.ndarray:
+    """Iteratively reweighted least squares with the Huber loss.
+
+    A seasonal profile has only twelve points, so one odd month should not set
+    the fit.
+    """
+    beta = np.linalg.lstsq(X, y, rcond=None)[0]
+    for _ in range(iters):
+        r = y - X @ beta
+        s = np.median(np.abs(r - np.median(r))) / 0.6745
+        if s <= 0:
+            break
+        u = r / s
+        w = np.where(np.abs(u) <= k, 1.0, k / np.maximum(np.abs(u), 1e-12))
+        W = np.sqrt(w)[:, None]
+        new = np.linalg.lstsq(X * W, y * W.ravel(), rcond=None)[0]
+        if np.max(np.abs(new - beta)) < tol:
+            return new
+        beta = new
+    return beta
+
 
 MONTHS = np.arange(1, 13)
 

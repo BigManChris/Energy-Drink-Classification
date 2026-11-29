@@ -1,4 +1,5 @@
-"""Seasonality of beverage attention: fitness ritual versus everyday habit."""
-from . import config, panel, seasonality, lift, factors, plots  # noqa: F401
+"""Classifying beverages by their demand calendar, from Google Trends."""
+from . import config, trends, seasonality, lift, harmonics, entity, plots  # noqa: F401
 
-__all__ = ["config", "panel", "seasonality", "lift", "factors", "plots"]
+__all__ = ["config", "trends", "seasonality", "lift", "harmonics", "entity",
+           "plots"]

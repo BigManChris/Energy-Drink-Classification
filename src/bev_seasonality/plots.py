@@ -85,22 +85,6 @@ def _tidy(ax, ylabel=None, title=None, xlabel=None):
     return ax
 
 
-# ---------------------------------------------------------------- figure 1
-def fig_traffic_index(idx: pd.Series, path):
-    fig, ax = plt.subplots(figsize=(7.2, 2.6))
-    ax.plot(idx.index.to_timestamp(), idx.values, lw=2, color=C.GROUP_COLORS["reference"])
-    ax.axhline(1.0, lw=0.8, color=C.INK_SOFT, ls=(0, (4, 3)))
-    _tidy(ax, ylabel="index (sample median = 1)",
-          title="English Wikipedia traffic fell by about half over the sample")
-    ax.annotate("every raw January/Q4 ratio inherits this drift",
-                xy=(idx.index[-18].to_timestamp(), idx.iloc[-18]),
-                xytext=(-10, 28), textcoords="offset points",
-                fontsize=8, color=C.INK_SOFT,
-                arrowprops=dict(arrowstyle="-", lw=0.8, color=C.INK_SOFT))
-    fig.savefig(path)
-    plt.close(fig)
-
-
 # ---------------------------------------------------------------- figure 2
 def fig_example_series(adj: pd.DataFrame, articles: list[str], path):
     fig, axes = plt.subplots(len(articles), 1, figsize=(7.2, 1.5 * len(articles)),
@@ -271,29 +255,31 @@ def fig_heatmap(profiles: pd.DataFrame, meta: pd.DataFrame, path):
 
 
 # ---------------------------------------------------------------- figure 8
-def fig_source_comparison(cmp_df, path):
-    """Wikipedia against Google Trends, group by group."""
-    d = cmp_df.dropna(subset=["wikipedia", "google_trends"])
-    labels = [C.GROUP_LABELS[g] for g in d.index]
+def fig_entity_check(cmp_df, path):
+    """The same brand, queried as a disambiguated topic and as a plain term."""
+    d = cmp_df
+    labels = [f"{r['brand']}\n{i.split('[')[1].rstrip(']')}\n"
+              f"peak {r['peak_resolved']} \u2192 {r['peak_unresolved']}"
+              for i, r in d.iterrows()]
     y = np.arange(len(d))[::-1]
-    fig, ax = plt.subplots(figsize=(7.2, 0.62 * len(d) + 1.8))
-    h = 0.3
-    ax.barh(y + h / 2 + 0.03, d["wikipedia"] * 100, height=h,
-            color=C.GROUP_COLORS["reference"], label="Wikipedia pageviews")
-    ax.barh(y - h / 2 - 0.03, d["google_trends"] * 100, height=h,
-            color=C.GROUP_COLORS["fitness_energy"], label="Google Trends")
+    hgt = 0.3
+    fig, ax = plt.subplots(figsize=(7.2, 0.78 * len(d) + 1.8))
+    ax.barh(y + hgt / 2 + 0.03, d["jan_resolved"] * 100, height=hgt,
+            color=C.GROUP_COLORS["mainstream_energy"], label="resolved topic")
+    ax.barh(y - hgt / 2 - 0.03, d["jan_unresolved"] * 100, height=hgt,
+            color=C.GROUP_COLORS["entity_check"], label="plain search term")
     ax.axvline(0, lw=0.9, color=C.INK)
-    for yi, (a, b) in zip(y, zip(d["wikipedia"] * 100, d["google_trends"] * 100)):
-        for v, off in ((a, h / 2 + 0.03), (b, -h / 2 - 0.03)):
-            ax.text(v + (0.4 if v >= 0 else -0.4), yi + off, f"{v:+.1f}",
+    for yi, (a, b) in zip(y, zip(d["jan_resolved"] * 100, d["jan_unresolved"] * 100)):
+        for v, off in ((a, hgt / 2 + 0.03), (b, -hgt / 2 - 0.03)):
+            ax.text(v + (0.6 if v >= 0 else -0.6), yi + off, f"{v:+.1f}",
                     va="center", ha="left" if v >= 0 else "right",
                     fontsize=7.5, color=C.INK)
-    ax.set_yticks(y, labels, color=C.INK)
+    ax.set_yticks(y, labels, color=C.INK, fontsize=8)
     ax.xaxis.grid(True); ax.yaxis.grid(False)
-    ax.legend(loc="upper left", bbox_to_anchor=(0.0, 1.0))
-    ax.margins(x=0.18, y=0.18)
-    _tidy(ax, xlabel="mean January-specific spike (log points x100)",
-          title="The two attention proxies disagree, and by a lot")
+    ax.legend(loc="lower right", fontsize=7.5)
+    ax.margins(x=0.22, y=0.12)
+    _tidy(ax, xlabel="January-specific spike (log points x100)",
+          title="Same brand, same estimator \u2014 only the entity differs")
     fig.savefig(path)
     plt.close(fig)
 
@@ -352,9 +338,8 @@ def fig_method_flowchart(path):
     import matplotlib.patches as mpatches
 
     steps = [
-        ("monthly pageviews\nor Trends interest", True, C.INK_SOFT),
-        ("\u00f7 days in month   (Wikipedia only)", False, C.GROUP_COLORS["reference"]),
-        ("\u00f7 common traffic index   (Wikipedia only)", False, C.GROUP_COLORS["reference"]),
+        ("monthly US Google Trends interest", True, C.INK_SOFT),
+        ("start at first month with rolling median > 10", False, C.GROUP_COLORS["reference"]),
         ("log, minus 13-month centred rolling median", False, C.GROUP_COLORS["mainstream_energy"]),
         ("median residual by calendar month", False, C.GROUP_COLORS["mainstream_energy"]),
         ("flag points >log(2.5) from their own\nmonth, then re-estimate", False, C.GROUP_COLORS["mainstream_energy"]),

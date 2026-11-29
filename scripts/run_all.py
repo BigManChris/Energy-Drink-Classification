@@ -1,4 +1,4 @@
-"""Run the analysis end to end (steps 02-07)."""
+"""Run the analysis end to end (steps 02-09)."""
 import subprocess
 import sys
 from pathlib import Path
@@ -7,11 +7,12 @@ HERE = Path(__file__).resolve().parent
 STEPS = [
     "02_build_panel.py",
     "03_layer1_lift.py",
-    "04_layer2_seasonal.py",
+    "04_layer2_profiles.py",
     "05_layer2_harmonics.py",
-    "06_rolling.py",
-    "07_figures.py",
-    "08_layer3_trends.py",
+    "06_entity_check.py",
+    "07_brand_robustness.py",
+    "08_rolling.py",
+    "09_figures.py",
 ]
 
 

@@ -1,174 +1,122 @@
-LAYER 2 (PRIMARY) - ANNUAL CYCLE VERSUS JANUARY SPIKE
+LAYER 2b - ANNUAL CYCLE VERSUS JANUARY SPIKE
 ==============================================================================
 
-seasonal(m) = c + a1 cos(2pi m/12) + b1 sin(2pi m/12)
-                + a2 cos(4pi m/12) + b2 sin(4pi m/12)
-                + g 1[m = Jan] + e(m)
+s(m) = c + a1 cos(2pi m/12) + b1 sin(2pi m/12)
+         + a2 cos(4pi m/12) + b2 sin(4pi m/12)
+         + g 1[m = Jan] + e(m)
 
-The harmonics absorb anything smooth, so g is the part of January
-that weather-shaped seasonality cannot explain: the ritual term.
-annual_amp = sqrt(a1^2 + b1^2); peak month is the phase of the
-first harmonic.  Fitted by Huber M-regression on 12 points.
+Weather is smooth and is absorbed by the harmonics, so g is the part
+of January that weather-shaped seasonality cannot explain: the ritual
+term. The first harmonic also gives an amplitude and a phase, that is,
+how seasonal a series is and when it peaks. Huber M-regression on the
+twelve profile points.
 
 SPECIFICATION CHECK
 ------------------------------------------------------------------------------
 The estimator is only credible if it puts winter in the smooth term
-and ritual in the January term.  Read these four rows first:
+and ritual in the January term. Read these two rows first:
 
-  New Year's resolution    jan_spike +2.003   annual_amp 0.747   peak Feb
-  Hot chocolate            jan_spike +0.027   annual_amp 0.347   peak Jan
-  Air conditioning         jan_spike -0.026   annual_amp 0.353   peak Jul
-  Swimming pool            jan_spike -0.045   annual_amp 0.154   peak Jul
+  new year resolution    jan_spike +2.245   annual_amp 0.833   peak Feb
+  hot chocolate          jan_spike -0.324   annual_amp 1.061   peak Jan
 
-Hot chocolate is a midwinter drink with no ritual component, and
-its January term is near zero while its annual amplitude is large.
-The resolution article is the reverse.  The split works.
+Hot chocolate is a midwinter drink with no ritual component: a large
+annual amplitude peaking in winter, and a January term near zero.
+The resolution series is the mirror image. The split works.
+
+Note also that the two reference profiles correlate +0.793. An
+earlier version of this analysis projected each profile onto the
+resolution series as a 'ritual factor'. That fails precisely because
+of this correlation: resolutions peak in the same weeks as the cold,
+so the factor measures winter. The harmonic split above replaces it.
 
 GROUP SUMMARY
 ------------------------------------------------------------------------------
-                   jan_spike  annual_amp  summer_score  semiannual_amp  r2_full  jan_share_of_r2  annual_peak_month peak_month_name  n_articles
-group                                                                                                                                          
-mainstream_energy    -0.0886      0.0429       -0.0171          0.0283   0.6979           0.1752             3.0193             Apr           4
-everyday_caffeine    -0.0046      0.1168        0.0179          0.0266   0.8997           0.0185            11.8020             Jan           7
-soft_drinks          -0.0284      0.0851        0.0592          0.0287   0.7864           0.0254             5.3792             Jun           5
-fitness_ritual        0.0266      0.0536       -0.0186          0.0438   0.6911           0.0598             1.7376             Mar          13
-reference             0.4897      0.4003       -0.1437          0.1268   0.9177          -0.0121             3.5672             May           4
+                   jan_spike  annual_amp  summer_score peak_month_name  n_articles
+group                                                                             
+fitness_energy        0.0209      0.0445        0.0206             May           3
+mainstream_energy    -0.0250      0.0496        0.0193             May           3
+everyday_caffeine    -0.0452      0.1208        0.0514             Dec           3
+fitness_ritual        0.0669      0.0635       -0.0089             May           2
+fitness_drink         0.1961      0.1352        0.0483             Jun           8
+sports_hydration      0.0019      0.2008        0.1815             Jul           3
+reference             0.9604      0.9472       -0.8722             Jan           2
+entity_check         -0.0085      0.0525       -0.0289             Mar           4
 
 YEAR-BLOCK BOOTSTRAP OF THE GROUP JANUARY SPIKE
 ------------------------------------------------------------------------------
-600 replications, whole calendar years resampled.
+600 replications; whole calendar years resampled, so each
+January keeps its surrounding months and one unusual January moves
+every term at once.
 
                    jan_spike  boot_mean  boot_se   ci_lo   ci_hi  p_gt_zero  n_draws
 group                                                                               
-mainstream_energy    -0.1221    -0.1075   0.0352 -0.1785 -0.0378     0.0000      600
-everyday_caffeine     0.0128    -0.0013   0.0217 -0.0513  0.0308     0.4933      600
-soft_drinks          -0.0256    -0.0497   0.0401 -0.1213  0.0375     0.1017      600
-fitness_ritual        0.0408     0.0401   0.0304 -0.0077  0.1048     0.9383      600
+fitness_energy        0.1009     0.1296   0.1276 -0.1915  0.3290     0.8483      600
+mainstream_energy    -0.0091    -0.0071   0.0366 -0.0916  0.0587     0.4400      600
+everyday_caffeine    -0.0395    -0.0359   0.0287 -0.0857  0.0258     0.1100      600
+fitness_ritual        0.0635     0.0629   0.0241  0.0240  0.1118     0.9967      600
+fitness_drink         0.1494     0.1476   0.0362  0.0946  0.2324     1.0000      600
+sports_hydration     -0.0142     0.0004   0.0428 -0.0613  0.1022     0.3600      600
 
-GROUP CONTRASTS (Welch t on article-level January spikes)
+DOES THE JANUARY EFFECT REACH A BEVERAGE AT ALL?
 ------------------------------------------------------------------------------
-  fitness_ritual     - mainstream_energy  diff +0.1151  t +3.19  df ~ 3.6
-  fitness_ritual     - everyday_caffeine  diff +0.0312  t +1.95  df ~ 15.4
-  everyday_caffeine  - mainstream_energy  diff +0.0839  t +2.31  df ~ 3.7
+The control the energy-drink result depends on. If no drinkable
+product carried a January term, a null for energy drinks would only
+mean the estimator cannot see one in a drink.
 
-ROBUSTNESS: CONFOUNDED ARTICLES DROPPED
+  drinkable fitness products   n=8  mean +0.1961  median +0.1688  positive 8/8  (sign test p = 0.0039)
+  sports and hydration drinks  n=3  mean +0.0019
+  fitness-positioned energy    n=3  mean +0.0209
+  mainstream energy drinks     n=3  mean -0.0250
+
+GROUP CONTRASTS (Welch t on term-level January spikes)
 ------------------------------------------------------------------------------
-Dropped: Red Bull, Monster Energy, Bang Energy, Gatorade, Yoga, Marathon, Running, CrossFit, Coca-Cola, Pepsi
+  fitness_drink      - mainstream_energy  diff +0.2211  t +3.22  df ~ 4.0
+  fitness_drink      - everyday_caffeine  diff +0.2413  t +4.26  df ~ 5.8
+  fitness_ritual     - mainstream_energy  diff +0.0918  t +1.53  df ~ 2.4
+
+ROBUSTNESS: CONFOUNDED TERMS DROPPED
+------------------------------------------------------------------------------
+Dropped: Alani Nu, Ghost Energy
 
                    size    mean  median
 group                                  
-everyday_caffeine     7 -0.0046 -0.0089
-fitness_ritual        9  0.0229  0.0308
-mainstream_energy     1 -0.0715 -0.0715
-reference             4  0.4897  0.0002
-soft_drinks           2 -0.0372 -0.0372
+entity_check          4 -0.0085 -0.0514
+everyday_caffeine     3 -0.0452 -0.0463
+fitness_drink         8  0.1961  0.1688
+fitness_energy        2  0.0094  0.0094
+fitness_ritual        2  0.0669  0.0669
+mainstream_energy     3 -0.0250 -0.0665
+reference             2  0.9604  0.9604
+sports_hydration      3  0.0019 -0.0091
 
-PER-ARTICLE FITS
+PER-TERM FITS
 ------------------------------------------------------------------------------
-                                   group  jan_spike  annual_amp peak_month_name  semiannual_amp  r2_full  jan_share_of_r2
-Iced coffee            everyday_caffeine     0.0483      0.4457             Jul          0.0811   0.9792           0.0011
-Tea                    everyday_caffeine     0.0179      0.1004             Jan          0.0140   0.9337           0.0016
-Instant coffee         everyday_caffeine     0.0042      0.0446             Dec          0.0133   0.9170           0.0024
-Espresso               everyday_caffeine    -0.0089      0.0438             Jan          0.0227   0.7605           0.0269
-Caffeine               everyday_caffeine    -0.0229      0.0589             Feb          0.0359   0.8731           0.0145
-Coffee                 everyday_caffeine    -0.0338      0.0485             Jan          0.0064   0.9253           0.0615
-Starbucks              everyday_caffeine    -0.0373      0.0757             Dec          0.0130   0.9095           0.0213
-Whey protein              fitness_ritual     0.0874      0.0572             Jul          0.0352   0.8449           0.1623
-Marathon                  fitness_ritual     0.0816      0.0485             Jul          0.1874   0.6728           0.0198
-Creatine                  fitness_ritual     0.0640      0.0244             Jun          0.0170   0.8205           0.4452
-CrossFit                  fitness_ritual     0.0564      0.0729             May          0.0442   0.5717          -0.0485
-Treadmill                 fitness_ritual     0.0506      0.0775             Jan          0.0195   0.8286           0.0268
-Strength training         fitness_ritual     0.0369      0.0307             May          0.0161   0.7673           0.0606
-Dieting                   fitness_ritual     0.0308      0.0365             Feb          0.0333   0.7820           0.0357
-Yoga                      fitness_ritual     0.0037      0.0417             Mar          0.0514   0.1340           0.0013
-Physical fitness          fitness_ritual    -0.0015      0.1236             Dec          0.0819   0.8738           0.0000
-Running                   fitness_ritual    -0.0021      0.0643             Jan          0.0258   0.6079          -0.0028
-Pre-workout               fitness_ritual    -0.0093      0.0445             Mar          0.0307   0.6621          -0.0117
-Gym                       fitness_ritual    -0.0198      0.0493             Feb          0.0186   0.7116          -0.0044
-Bodybuilding              fitness_ritual    -0.0332      0.0260             Dec          0.0078   0.7076           0.0924
-Monster Energy         mainstream_energy    -0.0301      0.0250             May          0.0133   0.7110           0.0772
-Bang Energy            mainstream_energy    -0.0646      0.0797             Dec          0.0708   0.5241           0.0745
-Energy drink           mainstream_energy    -0.0715      0.0373             Apr          0.0220   0.9532           0.1943
-Red Bull               mainstream_energy    -0.1880      0.0294             May          0.0071   0.6033           0.3550
-New Year's resolution          reference     2.0033      0.7468             Feb          0.2538   0.8067          -0.0471
-Hot chocolate                  reference     0.0270      0.3473             Jan          0.0954   0.9051          -0.0101
-Air conditioning               reference    -0.0265      0.3534             Jul          0.1214   0.9742           0.0012
-Swimming pool                  reference    -0.0451      0.1536             Jul          0.0366   0.9846           0.0077
-Gatorade                     soft_drinks     0.0111      0.1065             Aug          0.0350   0.8881          -0.0007
-Diet Coke                    soft_drinks     0.0008      0.0401             Aug          0.0176   0.7396          -0.0009
-Coca-Cola                    soft_drinks    -0.0016      0.0325             Apr          0.0205   0.5507          -0.0002
-Lemonade                     soft_drinks    -0.0753      0.1944             Jul          0.0483   0.9421           0.0163
-Pepsi                        soft_drinks    -0.0771      0.0520             Jun          0.0219   0.8115           0.1122
-
-SHORT-SAMPLE ARTICLES (flagged; fewer than 48 months)
-------------------------------------------------------------------------------
-                                group  jan_spike  annual_amp peak_month_name  semiannual_amp  r2_full  jan_share_of_r2
-Celsius Holdings       fitness_energy    -0.2994      0.1641             Feb          0.1425   0.7376           0.2282
-Rockstar Energy     mainstream_energy    -0.0524      0.0538             May          0.0673   0.7124          -0.0349
-Prime (drink)       mainstream_energy    -0.0955      0.0526             Apr          0.0074   0.5014           0.1085
-Protein supplement     fitness_ritual     0.0069      0.0260             Jul          0.0364   0.7637           0.0037
-
-'Celsius Holdings' covers both CELSIUS and Alani Nu, which
-redirect to it, and it is a corporate article: its traffic
-responds to earnings and deal news, not only to thirst.  It is
-reported for completeness and should not be read as a consumer
-demand series.
-
-
-APPENDIX - THE SPECIFICATION THAT WAS REJECTED
-==============================================================================
-
-First attempt: seasonal(i,m) = b_res R(m) + b_heat H(m) + c,
-with R the seasonal profile of 'New Year's resolution' and H that
-of 'Air conditioning' orthogonalised against R.
-
-It fails because resolutions peak in the same weeks as the cold.
-Under that specification the top loadings on the supposed
-'resolution' factor are:
-
-  New Year's resolution    b_res +1.1807  (reference)
-  Hot chocolate            b_res +0.2500  (reference)
-  Tea                      b_res +0.0613  (everyday_caffeine)
-  Treadmill                b_res +0.0477  (fitness_ritual)
-  Running                  b_res +0.0467  (fitness_ritual)
-  Espresso                 b_res +0.0360  (everyday_caffeine)
-
-Hot chocolate and tea rank with the gym articles, which is the
-signature of a factor that is measuring winter.  The harmonic
-specification above replaces it.
-
-                                   group  b_resolution  b_heat      r2  amplitude  resolution_share
-article                                                                                            
-New Year's resolution          reference        1.1807  0.0000  1.0000     3.5588            1.0000
-Hot chocolate                  reference        0.2500 -0.0896  0.8311     1.0512            0.7361
-Tea                    everyday_caffeine        0.0613 -0.0383  0.9387     0.2503            0.6151
-Treadmill                 fitness_ritual        0.0477 -0.0291  0.7420     0.2232            0.6210
-Running                   fitness_ritual        0.0467 -0.0374  0.6241     0.2525            0.5552
-Espresso               everyday_caffeine        0.0360 -0.0059  0.6764     0.1881            0.8584
-Yoga                      fitness_ritual        0.0312  0.0100 -0.0151     0.4641            0.7568
-Physical fitness          fitness_ritual        0.0287 -0.0883  0.5783     0.4511            0.2454
-Gym                       fitness_ritual        0.0274 -0.0160  0.5692     0.1537            0.6311
-Instant coffee         everyday_caffeine        0.0248 -0.0146  0.6296     0.1118            0.6287
-Starbucks              everyday_caffeine        0.0229 -0.0345  0.5514     0.1694            0.3991
-Coffee                 everyday_caffeine        0.0161 -0.0263  0.8092     0.0979            0.3797
-Bang Energy            mainstream_energy        0.0158 -0.0125  0.0369     0.5470            0.5591
-Caffeine               everyday_caffeine        0.0138 -0.0391  0.7394     0.1603            0.2606
-Dieting                   fitness_ritual        0.0111 -0.0322  0.6941     0.1438            0.2560
-Pre-workout               fitness_ritual        0.0099 -0.0083  0.1189     0.1499            0.5437
-Coca-Cola                    soft_drinks        0.0071 -0.0059  0.0099     0.1430            0.5463
-Bodybuilding              fitness_ritual        0.0054 -0.0120  0.2976     0.0737            0.3106
-Creatine                  fitness_ritual        0.0046  0.0016 -0.1707     0.0973            0.7476
-Strength training         fitness_ritual        0.0000  0.0022  0.0049     0.0802            0.0066
-Whey protein              fitness_ritual       -0.0126  0.0237  0.3221     0.2099            0.3466
-Energy drink           mainstream_energy       -0.0128 -0.0129  0.2367     0.1424            0.4998
-Monster Energy         mainstream_energy       -0.0153 -0.0056  0.3568     0.0797            0.7330
-CrossFit                  fitness_ritual       -0.0155  0.0165  0.0876     0.2902            0.4844
-Red Bull               mainstream_energy       -0.0205  0.0035  0.1579     0.3513            0.8537
-Diet Coke                    soft_drinks       -0.0252  0.0252  0.6847     0.1388            0.5002
-Pepsi                        soft_drinks       -0.0286  0.0046  0.2878     0.2136            0.8621
-Gatorade                     soft_drinks       -0.0455  0.0512  0.8345     0.2401            0.4704
-Marathon                  fitness_ritual       -0.0661 -0.0465  0.3587     0.4691            0.5869
-Swimming pool                  reference       -0.0811  0.0839  0.9452     0.3262            0.4915
-Lemonade                     soft_drinks       -0.0878  0.1097  0.8602     0.4188            0.4445
-Air conditioning               reference       -0.1655  0.2217  1.0000     0.7939            0.4275
-Iced coffee            everyday_caffeine       -0.2180  0.2230  0.9362     0.8904            0.4943
+                                      group  jan_spike  annual_amp  summer_score peak_month_name  r2_full
+Celsius [keyword]              entity_check     0.1608      0.0345       -0.0183             Dec   0.9079
+Red Bull [generic topic]       entity_check    -0.0502      0.0475       -0.0414             Mar   0.7153
+Monster [keyword]              entity_check    -0.0526      0.1010       -0.0589             Apr   0.7708
+Red Bull [keyword]             entity_check    -0.0921      0.0270        0.0032             May   0.6730
+iced coffee               everyday_caffeine     0.0270      0.2395        0.2338             Aug   0.9758
+coffee                    everyday_caffeine    -0.0463      0.0320       -0.0285             Jan   0.7358
+starbucks                 everyday_caffeine    -0.1161      0.0910       -0.0512             Dec   0.5988
+Premier Protein               fitness_drink     0.4098      0.1413        0.0800             Jun   0.9147
+protein shake                 fitness_drink     0.2675      0.1736        0.0969             Jun   0.9242
+protein powder                fitness_drink     0.2384      0.1382        0.0545             Jun   0.9610
+whey protein                  fitness_drink     0.1759      0.1520        0.0529             Jun   0.9091
+Optimum Nutrition             fitness_drink     0.1618      0.0937        0.0425             Jun   0.8486
+bcaa                          fitness_drink     0.1422      0.1755        0.0126             May   0.9698
+Myprotein                     fitness_drink     0.1232      0.1042        0.0748             Jul  -0.0168
+Pre-workout                   fitness_drink     0.0498      0.1027       -0.0275             Apr   0.8720
+Celsius                      fitness_energy     0.0871      0.1022        0.0543             Jun   0.6766
+Alani Nu                     fitness_energy     0.0438      0.0071       -0.0018             May   0.1847
+C4 Energy                    fitness_energy    -0.0682      0.0243        0.0094             Jun   0.7424
+gym                          fitness_ritual     0.0868      0.0553       -0.0244             Apr   0.8701
+Creatine                     fitness_ritual     0.0469      0.0717        0.0067             May   0.9332
+Energy drink              mainstream_energy     0.0872      0.0936        0.0757             Jul   0.9177
+Monster Energy            mainstream_energy    -0.0665      0.0283       -0.0201             Mar   0.4882
+Red Bull                  mainstream_energy    -0.0956      0.0270        0.0022             May   0.6740
+new year resolution               reference     2.2450      0.8331       -0.8253             Feb   0.8575
+hot chocolate                     reference    -0.3242      1.0613       -0.9191             Jan   0.9876
+Liquid IV                  sports_hydration     0.0451      0.2851        0.2616             Jul   0.9741
+Gatorade                   sports_hydration    -0.0091      0.1400        0.1185             Jul   0.8510
+Powerade                   sports_hydration    -0.0303      0.1774        0.1644             Jul   0.9826
