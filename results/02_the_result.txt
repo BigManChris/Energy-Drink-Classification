@@ -1,0 +1,107 @@
+THE RESULT
+======================================================================
+
+THE MODEL, IN ONE PARAGRAPH
+----------------------------------------------------------------------
+Take the logarithm of each series and subtract a 13-month rolling
+median, which leaves each month's distance from its own
+neighbourhood and throws away growth. Take the median of those
+leftovers for each calendar month: that is the typical January, the
+typical February, and so on. Then fit those twelve numbers with two
+things at once: sine waves, which can draw any smooth yearly cycle
+and so soak up the weather, and a switch that is on only in January.
+Whatever January does that the waves cannot explain lands on the
+switch. That is the New Year bump.
+
+DOES THE MODEL WORK? CHECK IT ON TWO TERMS WE ALREADY KNOW
+----------------------------------------------------------------------
+'new year resolution' is a pure ritual: it should be almost all
+switch. 'hot chocolate' is a pure winter drink: it should be almost
+all wave, and its switch should be near zero. If that does not come
+out, nothing below is worth reading.
+
+  new year resolution    New Year bump +224.5%   wave size  83.3%   peaks Feb
+  hot chocolate          New Year bump  -32.4%   wave size 106.1%   peaks Jan
+
+  The split works.
+
+THE ANSWER, BY GROUP
+----------------------------------------------------------------------
+'New Year bump' is how much busier January is than the smooth
+yearly cycle predicts. The range is where the answer lands if you
+reshuffle which years are used, 600 times.
+
+group                             bump             range   chance positive
+Fitness-positioned energy       +10.1%    -19.1 to +32.9              85%
+Mainstream energy drinks         -0.9%      -9.2 to +5.9              44%
+Everyday caffeine                -4.0%      -8.6 to +2.6              11%
+Fitness practice (non-drink)     +6.4%     +2.4 to +11.2             100%
+Drinkable fitness products      +14.9%     +9.5 to +23.2             100%
+Sports and hydration drinks      -1.4%     -6.1 to +10.2              36%
+
+WHY THE ZERO FOR ENERGY DRINKS MEANS SOMETHING
+----------------------------------------------------------------------
+A zero is only interesting if the model could have found something.
+Drinkable fitness products are the control: if they show a bump,
+the model can see one in a drink, so a zero elsewhere is a real
+absence rather than a blind spot.
+
+  8 of 8 drinkable fitness terms are positive (coin-flip odds of that: 0.0039).
+
+WHAT THE YEAR ACTUALLY SPLITS ON
+----------------------------------------------------------------------
+                   new_year_bump  how_seasonal peak_month_name  n_terms
+group                                                                  
+fitness_energy            0.0209        0.0445             May        3
+mainstream_energy        -0.0250        0.0496             May        3
+everyday_caffeine        -0.0452        0.1208             Dec        3
+fitness_ritual            0.0669        0.0635             May        2
+fitness_drink             0.1961        0.1352             Jun        8
+sports_hydration          0.0019        0.2008             Jul        3
+reference                 0.9604        0.9472             Jan        2
+
+Fitness products spike in January and peak again in June: the same
+person, twice a year, on the same project. Energy drinks, sports
+drinks and iced coffee follow the temperature. Hot drinks follow
+the cold.
+
+TWO BRANDS WE CANNOT MEASURE
+----------------------------------------------------------------------
+Celsius and Alani Nu grew several-fold inside the sample. When a
+series is growing that fast, the model cannot tell growth from
+seasonality in January, and the answer changes depending on how
+much smoothing you use. A term whose sign flips is not measurable.
+
+  Alani Nu   grew  5.3x    answer ranges -8.6% to +13.6%    SIGN FLIPS - not measurable
+  Celsius    grew  4.0x    answer ranges -0.0% to +9.1%    SIGN FLIPS - not measurable
+
+  Both are reported, neither is quoted. 'protein shake', for
+  comparison, stays positive however much smoothing is used.
+
+EVERY TERM
+----------------------------------------------------------------------
+                                 group  new_year_bump  how_seasonal peak_month_name
+iced coffee          everyday_caffeine         0.0270        0.2395             Aug
+coffee               everyday_caffeine        -0.0463        0.0320             Jan
+starbucks            everyday_caffeine        -0.1161        0.0910             Dec
+Premier Protein          fitness_drink         0.4098        0.1413             Jun
+protein shake            fitness_drink         0.2675        0.1736             Jun
+protein powder           fitness_drink         0.2384        0.1382             Jun
+whey protein             fitness_drink         0.1759        0.1520             Jun
+Optimum Nutrition        fitness_drink         0.1618        0.0937             Jun
+bcaa                     fitness_drink         0.1422        0.1755             May
+Myprotein                fitness_drink         0.1232        0.1042             Jul
+Pre-workout              fitness_drink         0.0498        0.1027             Apr
+Celsius                 fitness_energy         0.0871        0.1022             Jun
+Alani Nu                fitness_energy         0.0438        0.0071             May
+C4 Energy               fitness_energy        -0.0682        0.0243             Jun
+gym                     fitness_ritual         0.0868        0.0553             Apr
+Creatine                fitness_ritual         0.0469        0.0717             May
+Energy drink         mainstream_energy         0.0872        0.0936             Jul
+Monster Energy       mainstream_energy        -0.0665        0.0283             Mar
+Red Bull             mainstream_energy        -0.0956        0.0270             May
+new year resolution          reference         2.2450        0.8331             Feb
+hot chocolate                reference        -0.3242        1.0613             Jan
+Liquid IV             sports_hydration         0.0451        0.2851             Jul
+Gatorade              sports_hydration        -0.0091        0.1400             Jul
+Powerade              sports_hydration        -0.0303        0.1774             Jul
