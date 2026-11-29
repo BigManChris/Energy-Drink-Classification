@@ -1,0 +1,38 @@
+article,group,role,notes,confound
+Celsius Holdings,fitness_energy,analysis,"Celsius/Alani Nu both redirect here; corporate article, article created 2024",corporate article: investor and earnings news
+Monster Energy,mainstream_energy,analysis,,motorsport and esports sponsorship
+Red Bull,mainstream_energy,analysis,,Formula One team shares the name; March-May race calendar
+Rockstar Energy,mainstream_energy,analysis,redirect for most of sample; fails inclusion filter,redirect for most of the sample
+Bang Energy,mainstream_energy,analysis,article from 2022,bankruptcy and litigation news 2023-24
+Prime (drink),mainstream_energy,analysis,launched 2022; hype-driven,influencer launch; hype-driven
+Energy drink,mainstream_energy,analysis,category article,
+Coffee,everyday_caffeine,analysis,,
+Caffeine,everyday_caffeine,analysis,,
+Starbucks,everyday_caffeine,analysis,,
+Espresso,everyday_caffeine,analysis,,
+Instant coffee,everyday_caffeine,analysis,,
+Tea,everyday_caffeine,analysis,,
+Iced coffee,everyday_caffeine,analysis,,
+Coca-Cola,soft_drinks,analysis,,late-2019 traffic anomaly
+Diet Coke,soft_drinks,analysis,,
+Pepsi,soft_drinks,analysis,,February 2026 traffic anomaly
+Gatorade,soft_drinks,analysis,,sports calendar
+Lemonade,soft_drinks,analysis,,
+Gym,fitness_ritual,analysis,,
+Physical fitness,fitness_ritual,analysis,,
+Strength training,fitness_ritual,analysis,,
+Bodybuilding,fitness_ritual,analysis,,
+Creatine,fitness_ritual,analysis,,
+Whey protein,fitness_ritual,analysis,,
+Protein supplement,fitness_ritual,analysis,low traffic; may fail inclusion filter,
+Pre-workout,fitness_ritual,analysis,,
+Dieting,fitness_ritual,analysis,,
+Treadmill,fitness_ritual,analysis,,
+Yoga,fitness_ritual,analysis,recurring June spike: International Yoga Day,"International Yoga Day, 21 June"
+CrossFit,fitness_ritual,analysis,,"CrossFit Games, summer"
+Running,fitness_ritual,analysis,,race calendar; also a common word
+Marathon,fitness_ritual,analysis,spring/autumn race calendar,spring and autumn race calendar
+New Year's resolution,reference,factor_resolution,resolution factor,
+Air conditioning,reference,factor_heat,heat factor,
+Hot chocolate,reference,analysis,cold-weather comparator,
+Swimming pool,reference,analysis,warm-weather comparator,

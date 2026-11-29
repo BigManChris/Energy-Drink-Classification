@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+data/raw/wiki_pageviews_monthly_refresh.csv
+data/raw/sec_quarterly_revenue.csv
