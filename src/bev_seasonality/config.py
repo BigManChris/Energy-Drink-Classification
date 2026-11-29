@@ -15,7 +15,6 @@ for _d in (DATA_PROC, FIGURES, RESULTS):
 RAW_PANELS = [
     DATA_RAW / "google_trends_monthly.csv",
     DATA_RAW / "google_trends_fitness_drinks.csv",
-    DATA_RAW / "google_trends_entities.csv",
 ]
 TERMS_META = DATA_RAW / "trends_terms.csv"
 
@@ -35,22 +34,23 @@ MIN_MONTHS = 48
 # --- seasonal estimation --------------------------------------------------
 TREND_WINDOW = 13            # months, centred rolling median
 TREND_MIN_PERIODS = 7
-SPIKE_LOG_THRESHOLD = 0.916  # log(2.5)
+SPIKE_THRESHOLD = 0.916      # log(2.5): a month 2.5x off its own
+                             # typical value is treated as a one-off
 
-# --- robustness -----------------------------------------------------------
-TREND_WINDOWS_TESTED = (7, 9, 13, 17, 21)
+# --- how sure are we ------------------------------------------------------
 BOOT_REPS = 600
 BOOT_SEED = 20261129
-ROLL_WINDOW_MONTHS = 48
-ROLL_STEP_MONTHS = 6
 
-# --- the two reference series used to check the estimator -----------------
+# Two terms used only to check the model does what it claims: one pure ritual,
+# one pure winter drink.
 REF_RITUAL = "new year resolution"
 REF_WINTER = "hot chocolate"
 
-# Terms whose series is driven by something other than steady interest in the
-# product.  Reported, but kept out of the group averages.
-CONFOUNDED = ["Alani Nu", "Ghost Energy"]
+# Terms too short or too fast-growing to measure. Reported, not averaged in.
+TOO_SHORT = ["Alani Nu", "Celsius"]
+
+# Detrend windows used for the one robustness check we keep.
+TREND_WINDOWS_TESTED = (7, 9, 13, 17, 21)
 
 GROUP_ORDER = [
     "fitness_energy",
@@ -60,7 +60,6 @@ GROUP_ORDER = [
     "fitness_drink",
     "sports_hydration",
     "reference",
-    "entity_check",
 ]
 
 GROUP_LABELS = {
@@ -70,8 +69,7 @@ GROUP_LABELS = {
     "fitness_ritual": "Fitness practice (non-drink)",
     "fitness_drink": "Drinkable fitness products",
     "sports_hydration": "Sports and hydration drinks",
-    "reference": "Reference series",
-    "entity_check": "Entity-resolution check",
+    "reference": "Reference terms",
 }
 
 GROUP_COLORS = {
@@ -82,7 +80,6 @@ GROUP_COLORS = {
     "sports_hydration": "#ee7fac",    # slot 5
     "reference": "#008a17",           # slot 6
     "fitness_drink": "#6a4ce2",       # slot 7
-    "entity_check": "#ec4647",        # slot 8
 }
 
 # Secondary encoding for the scatter, where colour alone cannot separate this
@@ -95,7 +92,6 @@ GROUP_MARKERS = {
     "sports_hydration": "v",
     "reference": "P",
     "fitness_drink": "X",
-    "entity_check": "*",
 }
 
 INK = "#191919"

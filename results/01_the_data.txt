@@ -1,0 +1,46 @@
+THE DATA
+======================================================================
+
+2018-01 to 2026-10, United States, 106 months.
+
+Google Trends gives each term a number from 0 to 100 per month, where
+100 is that term's busiest month ever. It is a share of all searches,
+so it already allows for the internet growing and for months being
+different lengths. Nothing needs correcting for either.
+
+The one problem is rounding. Because every series is squashed onto the
+same 0-100 scale, a term that was small years ago reads 0, 1, 2 for a
+long time. Each series therefore starts once it stays above 10, and
+needs 48 months left to be used.
+
+                                 group  months_available  months_used   starts   used
+term                                                                                 
+coffee               everyday_caffeine               106          106  2018-01   True
+iced coffee          everyday_caffeine               106          106  2018-01   True
+starbucks            everyday_caffeine               106          106  2018-01   True
+Myprotein                fitness_drink               101           90  2019-05   True
+Optimum Nutrition        fitness_drink               101          101  2018-06   True
+Pre-workout              fitness_drink               103          103  2018-04   True
+Premier Protein          fitness_drink                99           99  2018-08   True
+bcaa                     fitness_drink               106          106  2018-01   True
+protein powder           fitness_drink               106          106  2018-01   True
+protein shake            fitness_drink               106          106  2018-01   True
+whey protein             fitness_drink               106          106  2018-01   True
+Alani Nu                fitness_energy                72           64  2021-07   True
+C4 Energy               fitness_energy                54           54  2022-05   True
+Celsius                 fitness_energy                90           74  2020-09   True
+Ghost Energy            fitness_energy                 2            0           False
+Creatine                fitness_ritual               106          106  2018-01   True
+gym                     fitness_ritual               106          106  2018-01   True
+Energy drink         mainstream_energy               106          106  2018-01   True
+Monster Energy       mainstream_energy               106          106  2018-01   True
+Red Bull             mainstream_energy               106          106  2018-01   True
+hot chocolate                reference               106          106  2018-01   True
+new year resolution          reference               106          106  2018-01   True
+Gatorade              sports_hydration                96           67  2021-04   True
+LMNT                  sports_hydration                26           26           False
+Liquid IV             sports_hydration                63           63  2021-08   True
+Powerade              sports_hydration               106          106  2018-01   True
+electrolyte drink     sports_hydration               106           31           False
+
+dropped for being too short: {'LMNT': 26, 'electrolyte drink': 31, 'Ghost Energy': 0}

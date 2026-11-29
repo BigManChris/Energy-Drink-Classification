@@ -1,32 +1,28 @@
-,group,query_type,n_months_raw,n_months_used,first_used,median_level,included
-Celsius,fitness_energy,topic,90,74,2020-09,52.0,True
-Alani Nu,fitness_energy,topic,72,64,2021-07,14.0,True
-Monster Energy,mainstream_energy,topic,106,106,2018-01,44.0,True
-Red Bull,mainstream_energy,topic,106,106,2018-01,34.0,True
-Energy drink,mainstream_energy,topic,106,106,2018-01,40.0,True
-Creatine,fitness_ritual,topic,106,106,2018-01,29.0,True
-Pre-workout,fitness_drink,topic,103,103,2018-04,62.0,True
-gym,fitness_ritual,keyword,106,106,2018-01,66.0,True
-protein powder,fitness_drink,keyword,106,106,2018-01,22.5,True
-coffee,everyday_caffeine,keyword,106,106,2018-01,52.0,True
-iced coffee,everyday_caffeine,keyword,106,106,2018-01,50.5,True
-starbucks,everyday_caffeine,keyword,106,106,2018-01,63.5,True
-new year resolution,reference,keyword,106,106,2018-01,3.0,True
-hot chocolate,reference,keyword,106,106,2018-01,11.0,True
-Gatorade,sports_hydration,topic,96,67,2021-04,64.0,True
-Powerade,sports_hydration,topic,106,106,2018-01,49.0,True
-Liquid IV,sports_hydration,topic,63,63,2021-08,63.0,True
-LMNT,sports_hydration,topic,26,26,,70.5,False
-electrolyte drink,sports_hydration,keyword,106,31,,6.0,False
-protein shake,fitness_drink,keyword,106,106,2018-01,28.5,True
-whey protein,fitness_drink,keyword,106,106,2018-01,15.5,True
-bcaa,fitness_drink,keyword,106,106,2018-01,46.5,True
-Optimum Nutrition,fitness_drink,topic,101,101,2018-06,27.0,True
-Myprotein,fitness_drink,topic,101,90,2019-05,33.0,True
-Premier Protein,fitness_drink,topic,99,99,2018-08,38.0,True
-C4 Energy,fitness_energy,topic,54,54,2022-05,36.0,True
-Ghost Energy,fitness_energy,topic,2,0,,94.5,False
-Red Bull [keyword],entity_check,keyword,106,106,2018-01,43.5,True
-Red Bull [generic topic],entity_check,topic,95,95,2018-03,22.0,True
-Celsius [keyword],entity_check,keyword,106,106,2018-01,61.5,True
-Monster [keyword],entity_check,keyword,106,106,2018-01,45.5,True
+,group,months_available,months_used,starts,used
+Celsius,fitness_energy,90,74,2020-09,True
+Alani Nu,fitness_energy,72,64,2021-07,True
+Monster Energy,mainstream_energy,106,106,2018-01,True
+Red Bull,mainstream_energy,106,106,2018-01,True
+Energy drink,mainstream_energy,106,106,2018-01,True
+Creatine,fitness_ritual,106,106,2018-01,True
+Pre-workout,fitness_drink,103,103,2018-04,True
+gym,fitness_ritual,106,106,2018-01,True
+protein powder,fitness_drink,106,106,2018-01,True
+coffee,everyday_caffeine,106,106,2018-01,True
+iced coffee,everyday_caffeine,106,106,2018-01,True
+starbucks,everyday_caffeine,106,106,2018-01,True
+new year resolution,reference,106,106,2018-01,True
+hot chocolate,reference,106,106,2018-01,True
+Gatorade,sports_hydration,96,67,2021-04,True
+Powerade,sports_hydration,106,106,2018-01,True
+Liquid IV,sports_hydration,63,63,2021-08,True
+LMNT,sports_hydration,26,26,,False
+electrolyte drink,sports_hydration,106,31,,False
+protein shake,fitness_drink,106,106,2018-01,True
+whey protein,fitness_drink,106,106,2018-01,True
+bcaa,fitness_drink,106,106,2018-01,True
+Optimum Nutrition,fitness_drink,101,101,2018-06,True
+Myprotein,fitness_drink,101,90,2019-05,True
+Premier Protein,fitness_drink,99,99,2018-08,True
+C4 Energy,fitness_energy,54,54,2022-05,True
+Ghost Energy,fitness_energy,2,0,,False
