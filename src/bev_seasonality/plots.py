@@ -1,6 +1,5 @@
-"""The five figures. Thin marks, recessive gridlines, a legend whenever more
-than one series is drawn, and marker shapes as well as colour on the scatter
-so it still reads for a colour-blind viewer."""
+"""The four figures. Thin marks, recessive gridlines, a legend whenever more
+than one series is drawn."""
 from __future__ import annotations
 
 import matplotlib
@@ -21,6 +20,15 @@ plt.rcParams.update({
     "legend.frameon": False, "legend.fontsize": 8,
 })
 
+SHORT = {"fitness_drink": "fitness drinks", "fitness_ritual": "gym & supplements",
+         "mainstream_energy": "energy drinks", "everyday_caffeine": "everyday caffeine",
+         "sports_hydration": "sports drinks"}
+
+
+def short(group: str) -> str:
+    """A short label for a group, falling back to the full one."""
+    return SHORT.get(group, C.GROUP_LABELS.get(group, group))
+
 
 def _tidy(ax, ylabel=None, xlabel=None, title=None):
     for side in ("top", "right"):
@@ -35,32 +43,6 @@ def _tidy(ax, ylabel=None, xlabel=None, title=None):
     return ax
 
 
-def _repel(ax, xs, ys, texts, fontsize=6.8, iters=120, dy=0.9):
-    """Place point labels and nudge overlapping ones apart."""
-    fig = ax.figure
-    fig.canvas.draw()
-    arts = [ax.annotate(t, xy=(x, y), xytext=(5, 3), textcoords="offset points",
-                        fontsize=fontsize, color=C.INK_SOFT, zorder=4)
-            for x, y, t in zip(xs, ys, texts)]
-    rend = fig.canvas.get_renderer()
-    for _ in range(iters):
-        boxes = [a.get_window_extent(renderer=rend) for a in arts]
-        moved = False
-        for i in range(len(arts)):
-            for j in range(i + 1, len(arts)):
-                if not boxes[i].overlaps(boxes[j]):
-                    continue
-                moved = True
-                hi, lo = (i, j) if boxes[i].y0 >= boxes[j].y0 else (j, i)
-                for k, sign in ((hi, +1), (lo, -1)):
-                    ox, oy = arts[k].get_position()
-                    arts[k].set_position((ox, oy + sign * dy))
-                boxes[hi] = arts[hi].get_window_extent(renderer=rend)
-                boxes[lo] = arts[lo].get_window_extent(renderer=rend)
-        if not moved:
-            break
-
-
 # ------------------------------------------------------------------ fig 1
 def fig_how_it_works(path):
     steps = [("monthly Google Trends interest", True, C.INK_SOFT),
@@ -69,43 +51,30 @@ def fig_how_it_works(path):
               C.GROUP_COLORS["mainstream_energy"]),
              ("median wiggle for each calendar month\n"
               "= the shape of that drink's year, in 12 numbers", False,
-              C.GROUP_COLORS["mainstream_energy"])]
-    outputs = [("compare shapes\nwhich group does this drink\nlook like?",
-                C.GROUP_COLORS["fitness_energy"]),
-               ("split each shape into\nwaves + a January switch\nwhat makes the groups differ?",
-                C.GROUP_COLORS["fitness_drink"])]
+              C.GROUP_COLORS["mainstream_energy"]),
+             ("correlate that shape against each group's average shape\n"
+              "= which group does this drink look like?", False,
+              C.GROUP_COLORS["fitness_energy"])]
 
-    W, H = 7.2, 5.4
+    W, H = 7.2, 4.8
     fig, ax = plt.subplots(figsize=(W, H))
     ax.set_xlim(0, 10); ax.set_ylim(0, 10 * H / W); ax.axis("off"); ax.grid(False)
-    cx, w, h, gap = 5.0, 6.8, 1.0, 0.5
+    cx, w, h, gap = 5.0, 7.4, 1.0, 0.5
     y = ax.get_ylim()[1] - 0.9
-    for label, is_input, colour in steps:
+    for i, (label, is_input, colour) in enumerate(steps):
         ax.add_patch(mpatches.FancyBboxPatch(
             (cx - w / 2, y - h), w, h,
-            boxstyle="round,pad=0.03,rounding_size=0.10", linewidth=1.5,
-            edgecolor=colour, facecolor=colour if is_input else "white"))
+            boxstyle="round,pad=0.03,rounding_size=0.10", linewidth=1.6,
+            edgecolor=colour,
+            facecolor=colour if is_input or i == len(steps) - 1 else "white"))
         ax.text(cx, y - h / 2, label, ha="center", va="center", fontsize=8.5,
-                color="white" if is_input else C.INK,
-                fontweight="bold" if is_input else "normal")
-        ax.annotate("", xy=(cx, y - h - gap + 0.05), xytext=(cx, y - h - 0.03),
-                    arrowprops=dict(arrowstyle="-|>", lw=1.2, color=C.INK_SOFT))
+                color="white" if is_input or i == len(steps) - 1 else C.INK,
+                fontweight="bold" if is_input or i == len(steps) - 1 else "normal")
+        if i < len(steps) - 1:
+            ax.annotate("", xy=(cx, y - h - gap + 0.05), xytext=(cx, y - h - 0.03),
+                        arrowprops=dict(arrowstyle="-|>", lw=1.2, color=C.INK_SOFT))
         y -= h + gap
-
-    top = y + gap - 0.05
-    ow, oh = 4.5, 1.5
-    ytop = top - 0.62
-    for dx, (label, colour) in zip((-2.45, 2.45), outputs):
-        ax.annotate("", xy=(cx + dx, ytop + 0.02), xytext=(cx, top - 0.03),
-                    arrowprops=dict(arrowstyle="-|>", lw=1.2, color=C.INK_SOFT))
-        ax.add_patch(mpatches.FancyBboxPatch(
-            (cx + dx - ow / 2, ytop - oh), ow, oh,
-            boxstyle="round,pad=0.03,rounding_size=0.10", linewidth=1.5,
-            edgecolor=colour, facecolor=colour))
-        ax.text(cx + dx, ytop - oh / 2, label, ha="center", va="center",
-                fontsize=8.5, color="white", fontweight="bold")
-    ax.set_title("One shape per drink, then two questions about it",
-                 loc="left", pad=12)
+    ax.set_title("One shape per drink, then compare shapes", loc="left", pad=12)
     fig.savefig(path); plt.close(fig)
 
 
@@ -113,6 +82,7 @@ def fig_how_it_works(path):
 def fig_group_shapes(shapes, terms, groups, path):
     fig, ax = plt.subplots(figsize=(7.2, 3.4))
     x = np.arange(1, 13)
+    ends = []
     for g in groups:
         cols = [c for c in shapes.columns if terms["group"].get(c) == g]
         if not cols:
@@ -121,11 +91,19 @@ def fig_group_shapes(shapes, terms, groups, path):
         ax.plot(x, v.values, lw=2, color=C.GROUP_COLORS[g], marker="o", ms=4,
                 markeredgecolor="white", markeredgewidth=0.7,
                 label=C.GROUP_LABELS[g])
-        ax.annotate(C.GROUP_LABELS[g], xy=(12, v.loc[12]), xytext=(6, 0),
+        ends.append([g, float(v.loc[12])])
+
+    # Two group lines can finish December almost on top of each other; nudge
+    # the labels apart so both stay readable.
+    ends.sort(key=lambda e: e[1])
+    for i in range(1, len(ends)):
+        ends[i][1] = max(ends[i][1], ends[i - 1][1] + 4.0)
+    for g, ly in ends:
+        ax.annotate(short(g), xy=(12, ly), xytext=(6, 0),
                     textcoords="offset points", va="center", fontsize=7.5,
                     color=C.GROUP_COLORS[g], fontweight="bold")
     ax.axhline(0, lw=0.9, color=C.INK)
-    ax.set_xticks(x, C.MONTH_NAMES); ax.set_xlim(0.6, 16.5)
+    ax.set_xticks(x, C.MONTH_NAMES); ax.set_xlim(0.6, 15.8)
     ax.legend(loc="upper right")
     _tidy(ax, ylabel="busier (+) or quieter (−) than usual, %",
           title="The shape of each group's year, once growth is removed")
@@ -133,96 +111,67 @@ def fig_group_shapes(shapes, terms, groups, path):
 
 
 # ------------------------------------------------------------------ fig 3
-def fig_new_year_bump(conf, path):
-    d = conf.copy()
-    labels = [C.GROUP_LABELS.get(g, g) for g in d.index]
-    y = np.arange(len(d))[::-1]
-    lo = (d["new_year_bump"] - d["low_end"]).values * 100
-    hi = (d["high_end"] - d["new_year_bump"]).values * 100
-    fig, ax = plt.subplots(figsize=(7.4, 0.55 * len(d) + 1.8))
-    ax.barh(y, d["new_year_bump"].values * 100, height=0.6,
-            color=[C.GROUP_COLORS.get(g, C.INK_SOFT) for g in d.index],
-            xerr=np.vstack([lo, hi]),
-            error_kw=dict(lw=1.1, ecolor=C.INK_SOFT, capsize=3))
-    ax.axvline(0, lw=0.9, color=C.INK)
-    for yi, v, h in zip(y, d["new_year_bump"].values * 100, hi):
-        ax.text(v + h + 1.2, yi, f"{v:+.0f}%", va="center", ha="left",
-                fontsize=8.5, color=C.INK, fontweight="bold")
-    ax.set_yticks(y, labels, color=C.INK)
-    ax.xaxis.grid(True); ax.yaxis.grid(False); ax.margins(x=0.16)
-    _tidy(ax, xlabel="how much busier January is than the waves predict, %",
-          title="What separates the groups: a January spike, or none")
+def fig_which_group(match, across_years, across_windows, names, path):
+    fig, axes = plt.subplots(1, len(names),
+                             figsize=(3.0 * len(names) + 1.6, 3.6), sharex=True)
+    fig.subplots_adjust(wspace=0.18, top=0.74)
+    axes = np.atleast_1d(axes)
+    y = np.arange(len(C.MATCH_GROUPS_ORDER))[::-1]
+    for ax, n in zip(axes, names):
+        vals = [float(match.loc[n, g]) for g in C.MATCH_GROUPS_ORDER]
+        best = match.loc[n, "best_match"]
+        settled = bool(across_windows.loc[n, "always_the_same"]) \
+            if n in across_windows.index else False
+        colours = [C.GROUP_COLORS[g] if (g == best and settled) else
+                   (C.GROUP_COLORS[g] + "80" if g == best else "#d4d4d4")
+                   for g in C.MATCH_GROUPS_ORDER]
+        ax.barh(y, vals, height=0.62, color=colours)
+        ax.axvline(0, lw=0.9, color=C.INK)
+        pct = across_years.loc[n, best] if n in across_years.index else np.nan
+        tag = f"→ {short(best)}" if settled else f"leans {short(best)}"
+        sub = f"{pct:.0%} of redraws" if pct == pct else ""
+        note = sub if settled else (sub + " · not settled").strip(" ·")
+        ax.set_title(f"{n}\n{tag}\n{note}", loc="left", pad=8, fontsize=9)
+        ax.set_xlim(-0.6, 1.05)
+        ax.xaxis.grid(True); ax.yaxis.grid(False)
+        _tidy(ax)
+    axes[0].set_yticks(y, [short(g) for g in C.MATCH_GROUPS_ORDER], fontsize=8,
+                       color=C.INK)
+    for ax in axes[1:]:
+        ax.set_yticks(y, [""] * len(C.MATCH_GROUPS_ORDER))
+    fig.supxlabel("how much the drink's year looks like that group's year",
+                  color=C.INK_SOFT, fontsize=9, y=-0.04)
     fig.savefig(path); plt.close(fig)
 
 
 # ------------------------------------------------------------------ fig 4
-def fig_map(results, path):
-    fig, ax = plt.subplots(figsize=(7.6, 5.4))
-    for g, sub in results.groupby("group"):
-        ax.scatter(sub["summer_or_winter"] * 100, sub["new_year_bump"] * 100,
-                   s=48, color=C.GROUP_COLORS[g], marker=C.GROUP_MARKERS[g],
-                   edgecolor="white", linewidth=0.8, zorder=3,
-                   label=C.GROUP_LABELS[g])
-    ax.axhline(0, lw=0.9, color=C.INK); ax.axvline(0, lw=0.9, color=C.INK)
-    _tidy(ax, xlabel="peaks in winter  ←       →  peaks in summer",
-          ylabel="New Year bump, %",
-          title="Every drink: when it peaks, and whether January is special")
-    ax.legend(loc="lower right", fontsize=7.5)
-    ax.margins(x=0.12, y=0.10)
-    _repel(ax, results["summer_or_winter"] * 100,
-           results["new_year_bump"] * 100, results.index)
+def fig_all_terms(match, terms, path):
+    order = []
+    for g in C.GROUP_ORDER:
+        order += sorted([t for t in match.index if terms["group"].get(t) == g])
+    M = match.loc[order, C.MATCH_GROUPS_ORDER].astype(float).values
+    fig, ax = plt.subplots(figsize=(6.4, 0.26 * len(order) + 1.8))
+    im = ax.imshow(M, cmap="RdBu_r", vmin=-1, vmax=1, aspect="auto")
+    ax.set_xticks(range(len(C.MATCH_GROUPS_ORDER)),
+                  [short(g) for g in C.MATCH_GROUPS_ORDER], rotation=30,
+                  ha="right", fontsize=8)
+    ax.set_yticks(range(len(order)), order, fontsize=7.5)
+    for i, t in enumerate(order):
+        g = terms["group"].get(t)
+        ax.add_patch(plt.Rectangle((len(C.MATCH_GROUPS_ORDER) - 0.42, i - 0.5),
+                                   0.30, 1.0, clip_on=False,
+                                   color=C.GROUP_COLORS.get(g, C.INK_SOFT)))
+        j = int(np.argmax(M[i]))
+        ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False,
+                                   edgecolor=C.INK, linewidth=1.4))
+    ax.grid(False)
+    ax.set_xlim(-0.5, len(C.MATCH_GROUPS_ORDER) - 0.5)
+    ax.annotate("the group each\nterm was put in",
+                xy=(len(C.MATCH_GROUPS_ORDER) - 0.27, len(order) - 0.3),
+                ha="center", va="top", fontsize=6.5, color=C.INK_SOFT,
+                annotation_clip=False)
+    cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.10)
+    cb.set_label("looks like", color=C.INK_SOFT, fontsize=8)
+    cb.outline.set_visible(False)
+    _tidy(ax, title="Every term against every group (best match boxed)")
     fig.savefig(path); plt.close(fig)
-
-
-# ------------------------------------------------------------------ fig 5
-def fig_term_bumps(results, path):
-    d = results.sort_values("new_year_bump")
-    y = np.arange(len(d))
-    fig, ax = plt.subplots(figsize=(7.2, 0.24 * len(d) + 1.6))
-    ax.barh(y, d["new_year_bump"].values * 100, height=0.66,
-            color=[C.GROUP_COLORS.get(g, C.INK_SOFT) for g in d["group"]])
-    ax.set_yticks(y, d.index, fontsize=7.5)
-    ax.axvline(0, lw=0.9, color=C.INK)
-    ax.xaxis.grid(True); ax.yaxis.grid(False)
-    handles = [plt.Line2D([], [], marker="s", ls="", color=C.GROUP_COLORS[g],
-                          label=C.GROUP_LABELS[g])
-               for g in C.GROUP_ORDER if g in set(d["group"])]
-    ax.legend(handles=handles, loc="lower right", fontsize=7.5)
-    _tidy(ax, xlabel="New Year bump, %", title="Every term, one bar each")
-    fig.savefig(path); plt.close(fig)
-
-
-# ------------------------------------------------------------------ fig 6
-def fig_shape_match(match, stability, groups, path):
-    """Which group's year does each brand look like?"""
-    brands = list(match.index)
-    fig, axes = plt.subplots(1, len(brands), figsize=(2.6 * len(brands) + 1.4, 3.4),
-                             sharex=True)
-    axes = np.atleast_1d(axes)
-    y = np.arange(len(groups))[::-1]
-    for ax, b in zip(axes, brands):
-        vals = [float(match.loc[b, g]) for g in groups]
-        best = match.loc[b, "best_match"]
-        colours = [C.GROUP_COLORS[g] if g == best else "#cfcfcf" for g in groups]
-        ax.barh(y, vals, height=0.62, color=colours)
-        ax.axvline(0, lw=0.9, color=C.INK)
-        short = {"fitness_drink": "fitness drinks",
-                 "fitness_ritual": "gym & supplements",
-                 "mainstream_energy": "energy drinks",
-                 "everyday_caffeine": "everyday caffeine",
-                 "sports_hydration": "sports drinks"}
-        pct = stability.loc[b, best] if b in stability.index else np.nan
-        ax.set_title(f"{b}\n\u2192 {short[best]}" +
-                     (f"  ({pct:.0%})" if pct == pct else ""),
-                     loc="left", pad=8, fontsize=9.5)
-        ax.set_xlim(-0.5, 1.0)
-        ax.xaxis.grid(True); ax.yaxis.grid(False)
-        _tidy(ax)
-    axes[0].set_yticks(y, [C.GROUP_LABELS[g] for g in groups], fontsize=8,
-                       color=C.INK)
-    for ax in axes[1:]:
-        ax.set_yticks(y, [""] * len(groups))
-    fig.supxlabel("how much the brand's year looks like that group's year",
-                  color=C.INK_SOFT, fontsize=9, y=-0.02)
-    fig.savefig(path)
-    plt.close(fig)

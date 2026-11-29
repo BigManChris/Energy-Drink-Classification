@@ -46,8 +46,13 @@ BOOT_SEED = 20261129
 REF_RITUAL = "new year resolution"
 REF_WINTER = "hot chocolate"
 
-# Terms too short or too fast-growing to measure. Reported, not averaged in.
-TOO_SHORT = ["Alani Nu", "Celsius"]
+# The brands the project is actually about. Reported separately, and never
+# folded into a group average.
+BRANDS = ["Celsius", "Alani Nu", "C4 Energy"]
+
+# The order groups appear in the matching charts.
+MATCH_GROUPS_ORDER = ["fitness_drink", "fitness_ritual", "mainstream_energy",
+                      "everyday_caffeine", "sports_hydration"]
 
 # Detrend windows used for the one robustness check we keep.
 TREND_WINDOWS_TESTED = (7, 9, 13, 17, 21)

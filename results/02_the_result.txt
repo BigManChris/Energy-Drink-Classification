@@ -1,14 +1,11 @@
-THE RESULT
+WHAT KIND OF DRINK IS IT?
 ======================================================================
 
 THE IDEA
 ----------------------------------------------------------------------
 Every drink has a shape to its year: which months are busy and
-which are quiet. Get that shape for each of 27 search terms, then
-ask two questions.
-
-  1. Which group's shape does each drink look like?
-  2. What is it that makes the groups different in the first place?
+which are quiet. Work out that shape for each of 27 search terms,
+then ask which other drinks each one resembles.
 
 GETTING THE SHAPE
 ----------------------------------------------------------------------
@@ -22,13 +19,11 @@ and so on. Twelve numbers. That is the shape.
 The median rather than the average, because one viral month would
 drag an average around and the median ignores it.
 
-======================================================================
-QUESTION 1: WHICH GROUP DOES EACH DRINK LOOK LIKE?
-======================================================================
-
+MATCHING THE SHAPES
+----------------------------------------------------------------------
 Correlate a drink's twelve numbers against the average twelve
-numbers of each group. A term is left out of its own group's
-average, so nothing is ever compared with itself.
+numbers of each group. A term is always left out of its own
+group's average, so nothing is ever compared with itself.
 
 Does it work? Run it first on terms whose answer we already know.
 
@@ -36,133 +31,148 @@ Does it work? Run it first on terms whose answer we already know.
   coffee           looks most like  everyday_caffeine
   Monster Energy   looks most like  mainstream_energy
   Red Bull         looks most like  mainstream_energy
-  gym              looks most like  fitness_drink
+  Gatorade         looks most like  sports_hydration
+  starbucks        looks most like  everyday_caffeine
 
-  All correct. So it is worth running on the brands.
+  All correct.
 
-  brand           fitness_drin  fitness_ritu  mainstream_e  everyday_caf  sports_hydra   best match
-  Celsius                +0.77         +0.42         +0.89         -0.27         +0.58   mainstream_energy
-  Alani Nu               +0.37         +0.21         +0.23         -0.20         +0.06   fitness_drink
-  C4 Energy              +0.39         +0.26         +0.26         -0.13         +0.42   sports_hydration
+TWO CHECKS ON WHETHER A MATCH IS REAL
+----------------------------------------------------------------------
+  1. Redraw the calendar years at random and see how often the
+     same group still wins (600 redraws). With five groups,
+     guessing would win 20% of the time.
+  2. Change how much smoothing the first step uses, from 7 months
+     to 21, and see whether the answer survives that too.
 
-  How sure is that? Redraw the calendar years at random, 400 times,
-  and see how often the same group still wins. With five groups,
-  guessing would win 20% of the time.
+  Every established term passes both. That is the benchmark the
+  brands have to meet:
 
-  Celsius       mainstream_energy: 60%   fitness_drink: 30%   sports_hydration: 10%
-  Alani Nu      fitness_drink: 52%   everyday_caffeine: 24%   mainstream_energy: 17%   fitness_ritual: 4%   sports_hydration: 3%
-  C4 Energy     sports_hydration: 39%   fitness_drink: 27%   fitness_ritual: 19%   everyday_caffeine: 10%   mainstream_energy: 5%
-
-  Celsius looks like an energy drink, and it holds up: +0.89
-  against the energy group, and negative against everyday caffeine.
-
-  Alani Nu leans towards the fitness drinks. This is the only
-  brand-level support for the fitness story anywhere here, and it
-  is weak: +0.37, on a year that is nearly flat to begin with, and
-  it wins barely half the redraws. A lean, not a finding.
-
-  C4 Energy settles on nothing, which is its own answer: the most
-  explicitly gym-positioned energy drink in the panel has no
-  recognisable fitness calendar.
+  protein shake    fitness_drink        100% of redraws   stable across smoothing
+  coffee           everyday_caffeine     50% of redraws   stable across smoothing
+  Monster Energy   mainstream_energy     89% of redraws   stable across smoothing
+  Red Bull         mainstream_energy     88% of redraws   stable across smoothing
+  Gatorade         sports_hydration      74% of redraws   stable across smoothing
+  starbucks        everyday_caffeine    100% of redraws   stable across smoothing
 
 ======================================================================
-QUESTION 2: WHAT MAKES THE GROUPS DIFFERENT?
+THE BRANDS
 ======================================================================
 
-Knowing Celsius looks like an energy drink is only useful if you
-know what an energy drink's year looks like. Two things separate
-the groups, and they are easy to pull apart because they have
-different mathematical signatures.
+  brand         fitness_drin  fitness_ritu  mainstream_e  everyday_caf  sports_hydra   best match
+  Celsius              +0.77         +0.42         +0.89         -0.27         +0.58   mainstream_energy
+  Alani Nu             +0.37         +0.21         +0.23         -0.20         +0.06   fitness_drink
+  C4 Energy            +0.39         +0.26         +0.26         -0.13         +0.42   sports_hydration
 
-  Weather is SMOOTH. It slides in and out over months.
-  A New Year resolution is NOT. It arrives on 1 January and is
-  gone by February.
+  Against the two checks:
 
-So fit each shape with waves that rise and fall once a year, which
-can draw any smooth weather pattern, plus a switch that is on only
-in January. The weather lands in the waves; whatever January does
-that the waves cannot explain lands on the switch.
+  Celsius       59% of redraws   FLIPS across smoothing
+     by window: 7m:mainstream_ene  9m:mainstream_ene  13m:mainstream_ene  17m:fitness_drink  21m:fitness_drink
+  Alani Nu      51% of redraws   FLIPS across smoothing
+     by window: 7m:mainstream_ene  9m:mainstream_ene  13m:fitness_drink  17m:fitness_drink  21m:mainstream_ene
+  C4 Energy     44% of redraws   FLIPS across smoothing
+     by window: 7m:fitness_drink  9m:fitness_drink  13m:sports_hydrati  17m:sports_hydrati  21m:sports_hydrati
 
-Fitted with Huber regression, which is a line of best fit that
-quietly ignores one odd point instead of being dragged by it. That
-matters when you only have twelve points.
-
-Checking it on two terms we know: 'new year resolution' should be
-almost all switch, 'hot chocolate' almost all wave.
-
-  new year resolution    January switch +224.5%   wave size  83.3%   peaks Feb
-  hot chocolate          January switch  -32.4%   wave size 106.1%   peaks Jan
-
-  The split works.
-
-THE TWO FEATURES, BY GROUP
+WHAT THIS MEANS
 ----------------------------------------------------------------------
-The range is where the January switch lands if you reshuffle which
-years are used, 600 times.
+None of the three brands settles. Every established term does.
+The difference is not subtle and it is not about the method:
 
-group                           January             range   peaks  wave size
-Fitness-positioned energy        +10.1%    -19.1 to +32.9     May       4.5%
-Mainstream energy drinks          -0.9%      -9.2 to +5.9     May       5.0%
-Everyday caffeine                 -4.0%      -8.6 to +2.6     Dec      12.1%
-Fitness practice (non-drink)      +6.4%     +2.4 to +11.2     May       6.4%
-Drinkable fitness products       +14.9%     +9.5 to +23.2     Jun      13.5%
-Sports and hydration drinks       -1.4%     -6.1 to +10.2     Jul      20.1%
+  established terms   67-106 months of data; the biggest
+                      level move among them is 2.9x
+                      -> all six stable across every smoothing window
+  the three brands    Celsius 74mo / 4.0x, Alani Nu 64mo / 5.3x, C4 Energy 54mo / 2.6x
+                      -> all three flip
 
-  Fitness drinks spike in January and peak again in June: the same
-  person, twice a year, on the same project. Energy drinks, sports
-  drinks and iced coffee have no January at all and simply follow
-  the temperature. Hot drinks follow the cold.
+It is worth resisting a tidy explanation here, because the
+obvious ones do not hold up:
 
-  So the year does not split fitness from caffeine. It splits
-  things bought for how you look from things bought for
-  refreshment, and Celsius is in the second group.
+  - Short history?  Gatorade has 67 months, fewer than Celsius,
+    and is perfectly stable.
+  - Big level move?  C4 Energy moved 2.6x, less than Gatorade's
+    2.8x, and still flips.
+  - A weak season relative to its noise?  Red Bull and Monster
+    score worse on that than any of the three brands, and are
+    stable.
 
-IS THE ZERO FOR ENERGY DRINKS REAL?
-----------------------------------------------------------------------
-A zero only means something if the method could have found
-something. Fitness drinks are the control.
+No single statistic in this panel separates the stable terms from
+the unstable ones. What is true is the plain description: five of
+the six established terms have the full sample, the three brands
+have 54 to 74 months and were growing fast throughout, and the
+one established term inside that range is the one exception that
+stops us claiming length is the cause. So the mechanism stays a
+conjecture - probably growth and season being hard to tell apart
+in a short, fast-rising series - and the finding does not depend
+on it.
 
-  8 of 8 drinkable fitness terms are positive (coin-flip odds: 0.0039).
+Either way the honest answer for all three is that we cannot place
+them, and the checks are what tell us so.
 
-  So the method can plainly see a January spike in a beverage. The
-  zero for energy drinks is a real absence, not a blind spot.
+What can still be said about Celsius: it leans towards the energy
+drinks, winning at the three shorter smoothing windows and in
+59% of the year redraws, with its strongest single
+correlation (+0.89) there. And across every window it was
+never once matched to everyday caffeine, against which it
+correlates -0.27. So: somewhere between the energy
+drinks and the fitness drinks, and certainly not a coffee.
 
-WHY WE LED WITH SHAPES AND NOT WITH THIS
-----------------------------------------------------------------------
-The January switch is a single number, and for a brand that grew
-several-fold inside the sample it is not a stable one. Change the
-smoothing and it changes sign:
-
-  Alani Nu   grew  5.3x    January switch ranges -8.6% to +13.6%    SIGN FLIPS
-  Celsius    grew  4.0x    January switch ranges -0.0% to +9.1%    SIGN FLIPS
-
-  Twelve numbers hold still where one does not, which is why the
-  shape comparison comes first and this comes second.
+Alani Nu and C4 Energy give no usable answer at all.
 
 EVERY TERM
 ----------------------------------------------------------------------
-                                 group  new_year_bump  how_seasonal peak_month_name
-iced coffee          everyday_caffeine         0.0270        0.2395             Aug
-coffee               everyday_caffeine        -0.0463        0.0320             Jan
-starbucks            everyday_caffeine        -0.1161        0.0910             Dec
-Premier Protein          fitness_drink         0.4098        0.1413             Jun
-protein shake            fitness_drink         0.2675        0.1736             Jun
-protein powder           fitness_drink         0.2384        0.1382             Jun
-whey protein             fitness_drink         0.1759        0.1520             Jun
-Optimum Nutrition        fitness_drink         0.1618        0.0937             Jun
-bcaa                     fitness_drink         0.1422        0.1755             May
-Myprotein                fitness_drink         0.1232        0.1042             Jul
-Pre-workout              fitness_drink         0.0498        0.1027             Apr
-Celsius                 fitness_energy         0.0871        0.1022             Jun
-Alani Nu                fitness_energy         0.0438        0.0071             May
-C4 Energy               fitness_energy        -0.0682        0.0243             Jun
-gym                     fitness_ritual         0.0868        0.0553             Apr
-Creatine                fitness_ritual         0.0469        0.0717             May
-Energy drink         mainstream_energy         0.0872        0.0936             Jul
-Monster Energy       mainstream_energy        -0.0665        0.0283             Mar
-Red Bull             mainstream_energy        -0.0956        0.0270             May
-new year resolution          reference         2.2450        0.8331             Feb
-hot chocolate                reference        -0.3242        1.0613             Jan
-Liquid IV             sports_hydration         0.0451        0.2851             Jul
-Gatorade              sports_hydration        -0.0091        0.1400             Jul
-Powerade              sports_hydration        -0.0303        0.1774             Jul
+Correlation with each group, and the best match.
+
+                                 group fitness_drink fitness_ritual mainstream_energy everyday_caffeine sports_hydration         best_match
+coffee               everyday_caffeine     -0.598103      -0.068441         -0.704861         -0.047836        -0.532029  everyday_caffeine
+starbucks            everyday_caffeine     -0.731063      -0.357086         -0.798625          0.050553        -0.449051  everyday_caffeine
+iced coffee          everyday_caffeine      0.274628       0.015316          0.420423         -0.183649         0.877814   sports_hydration
+protein powder           fitness_drink      0.978595       0.813353          0.537735         -0.145022         0.584813      fitness_drink
+protein shake            fitness_drink      0.963106       0.710881          0.660611         -0.084412         0.673113      fitness_drink
+whey protein             fitness_drink      0.971831       0.769787           0.62021         -0.190817         0.605915      fitness_drink
+bcaa                     fitness_drink      0.918578       0.873823          0.550279         -0.235899         0.460531      fitness_drink
+Optimum Nutrition        fitness_drink       0.94086       0.842447          0.387348          -0.04173         0.580463      fitness_drink
+Myprotein                fitness_drink      0.535243       0.396676          0.337221          0.150716         0.362092      fitness_drink
+Premier Protein          fitness_drink      0.919301       0.682799          0.482722         -0.248129           0.5035      fitness_drink
+Pre-workout              fitness_drink      0.881274       0.915907          0.403434         -0.359753         0.296257     fitness_ritual
+Alani Nu                fitness_energy       0.37117       0.209432          0.228386         -0.201035         0.057636      fitness_drink
+Celsius                 fitness_energy      0.769794       0.419887          0.892666         -0.268151         0.583249  mainstream_energy
+C4 Energy               fitness_energy      0.385548       0.263134          0.256591         -0.131623         0.417251   sports_hydration
+Creatine                fitness_ritual      0.912962        0.54178          0.636124         -0.217777         0.490506      fitness_drink
+gym                     fitness_ritual      0.558562        0.54178         -0.270193         -0.071706         0.011171      fitness_drink
+Monster Energy       mainstream_energy      0.445353       0.087108          0.687915         -0.378418         0.293711  mainstream_energy
+Red Bull             mainstream_energy      0.063013      -0.108226          0.585864         -0.008974         0.371798  mainstream_energy
+Energy drink         mainstream_energy      0.741462       0.301464          0.573382          0.106557         0.833776   sports_hydration
+new year resolution          reference     -0.181112       0.279389         -0.741093          -0.36522        -0.695145     fitness_ritual
+hot chocolate                reference     -0.614178      -0.190323         -0.812444         -0.381164        -0.914507     fitness_ritual
+Gatorade              sports_hydration      0.592686       0.278614          0.749306          0.312896         0.907281   sports_hydration
+Powerade              sports_hydration      0.518421       0.193094          0.638884          0.571043         0.982506   sports_hydration
+Liquid IV             sports_hydration      0.556766       0.269949          0.583717          0.583542         0.961851   sports_hydration
+
+THE SHAPES THEMSELVES
+----------------------------------------------------------------------
+How big each term's year is, and when it peaks.
+
+                                 group   size busiest quietest  january
+iced coffee          everyday_caffeine  0.460     Jul      Dec   -0.177
+starbucks            everyday_caffeine  0.281     Dec      Feb   -0.022
+coffee               everyday_caffeine  0.123     Dec      May    0.010
+Premier Protein          fitness_drink  0.722     Jan      Dec    0.300
+protein shake            fitness_drink  0.511     Jan      Dec    0.153
+protein powder           fitness_drink  0.449     Jan      Dec    0.192
+whey protein             fitness_drink  0.423     Mar      Dec    0.122
+bcaa                     fitness_drink  0.389     Mar      Dec    0.141
+Myprotein                fitness_drink  0.353     Nov      Dec    0.018
+Optimum Nutrition        fitness_drink  0.300     Jan      Dec    0.133
+Pre-workout              fitness_drink  0.294     Feb      Oct    0.126
+Alani Nu                fitness_energy  0.613     Feb      Dec    0.022
+C4 Energy               fitness_energy  0.480     Mar      May    0.004
+Celsius                 fitness_energy  0.358     Apr      Dec   -0.010
+gym                     fitness_ritual  0.312     Jan      Oct    0.160
+Creatine                fitness_ritual  0.166     Apr      Dec    0.045
+Energy drink         mainstream_energy  0.221     Apr      Dec   -0.017
+Red Bull             mainstream_energy  0.178     Apr      Jan   -0.095
+Monster Energy       mainstream_energy  0.168     Feb      Dec   -0.060
+new year resolution          reference  4.013     Jan      Jul    2.870
+hot chocolate                reference  2.337     Dec      Jun    0.734
+Liquid IV             sports_hydration  0.762     Jul      Dec   -0.121
+Powerade              sports_hydration  0.446     Jul      Dec   -0.135
+Gatorade              sports_hydration  0.397     Jul      Nov   -0.093

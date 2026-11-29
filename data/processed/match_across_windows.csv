@@ -1,0 +1,10 @@
+,7m,9m,13m,17m,21m,always_the_same
+protein shake,fitness_drink,fitness_drink,fitness_drink,fitness_drink,fitness_drink,True
+coffee,everyday_caffeine,everyday_caffeine,everyday_caffeine,everyday_caffeine,everyday_caffeine,True
+Monster Energy,mainstream_energy,mainstream_energy,mainstream_energy,mainstream_energy,mainstream_energy,True
+Red Bull,mainstream_energy,mainstream_energy,mainstream_energy,mainstream_energy,mainstream_energy,True
+Gatorade,sports_hydration,sports_hydration,sports_hydration,sports_hydration,sports_hydration,True
+starbucks,everyday_caffeine,everyday_caffeine,everyday_caffeine,everyday_caffeine,everyday_caffeine,True
+Celsius,mainstream_energy,mainstream_energy,mainstream_energy,fitness_drink,fitness_drink,False
+Alani Nu,mainstream_energy,mainstream_energy,fitness_drink,fitness_drink,mainstream_energy,False
+C4 Energy,fitness_drink,fitness_drink,sports_hydration,sports_hydration,sports_hydration,False

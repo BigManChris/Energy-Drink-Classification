@@ -1,31 +1,31 @@
 """Step 3 of 3: draw the figures."""
 import _setup  # noqa: F401
 
-import pandas as pd
-
 from bev_seasonality import config as C
 from bev_seasonality import data, model, plots
 
 
 def main() -> None:
     d = data.build(write=False)
-    results, shapes, leftovers = model.fit_all(d["panel"], d["terms"])
-    drinks = results[results["group"] != "reference"]
-    conf = pd.read_csv(C.DATA_PROC / "confidence.csv", index_col=0)
-    brands = ["Celsius", "Alani Nu", "C4 Energy"]
+    panel, terms = d["panel"], d["terms"]
+    shapes, leftovers = model.all_shapes(panel)
+    all_match = model.match(shapes, terms)
+    brands = C.BRANDS
 
     plots.fig_how_it_works(C.FIGURES / "1_how_it_works.png")
     plots.fig_group_shapes(
-        shapes, d["terms"],
+        shapes, terms,
         ["fitness_drink", "fitness_ritual", "mainstream_energy",
          "everyday_caffeine", "sports_hydration"],
         C.FIGURES / "2_the_shapes.png")
-    plots.fig_shape_match(
-        model.match_shapes(shapes, d["terms"], brands),
-        model.match_stability(leftovers, shapes, d["terms"], brands),
-        model.MATCH_GROUPS, C.FIGURES / "3_which_group.png")
-    plots.fig_new_year_bump(conf, C.FIGURES / "4_what_separates_them.png")
-    plots.fig_map(drinks, C.FIGURES / "5_every_drink.png")
+    plots.fig_which_group(
+        all_match, model.match_across_years(leftovers, shapes, terms, brands),
+        model.match_across_windows(panel, terms, brands), brands,
+        C.FIGURES / "3_the_brands.png")
+    plots.fig_all_terms(
+        all_match.loc[[t for t in all_match.index
+                       if terms["group"].get(t) != "reference"]],
+        terms, C.FIGURES / "4_every_term.png")
     print("figures written to", C.FIGURES)
 
 
