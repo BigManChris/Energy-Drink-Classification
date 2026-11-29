@@ -47,6 +47,28 @@ So if you fit a drink's year with a smooth curve **plus** a switch that is only 
 
 ![Where each drink sits](figures/4_weather_vs_new_year.png)
 
+## Getting an answer for the brands anyway
+
+The January switch is one number estimated from six Januaries, which is why it won't hold still for Celsius and Alani Nu. But a brand has **twelve** numbers, not one — the whole shape of its year. Asking *which group's shape does this brand look like* is a much easier question, and it does have an answer.
+
+It is checked on terms whose answer we already know, and it gets them right: protein shake matches the fitness drinks, coffee matches everyday caffeine, Monster and Red Bull match the energy drinks. Then on the brands:
+
+| Brand | Looks most like | Still wins when the years are redrawn |
+|---|---|---|
+| Celsius | **energy drinks** (+0.89) | 60% |
+| Alani Nu | fitness drinks (+0.37) | 52% |
+| C4 Energy | nothing stable | 39% |
+
+With five groups, guessing would win 20% of the time.
+
+![Which group each brand looks like](figures/6_which_group.png)
+
+**Celsius looks like an energy drink, and that holds up.** Its correlation with the energy group is +0.89 and with everyday caffeine it is *negative*.
+
+**Alani Nu leans towards the fitness drinks** — the one piece of brand-level support for the fitness story anywhere in this project. But its correlation is only +0.37, its year is nearly flat to begin with, and it wins barely half the redraws. A lean, not a finding.
+
+**C4 Energy settles on nothing**, which is its own kind of answer: the most explicitly gym-positioned energy drink in the panel has no recognisable fitness calendar.
+
 ## Getting started
 
 ```bash
@@ -59,7 +81,7 @@ The data is committed, so that works straight after cloning. `report.ipynb` is t
 ```
 ├── report.ipynb              the write-up
 ├── data/raw/                 the Trends files and the term list
-├── figures/                  the five figures
+├── figures/                  the six figures
 ├── results/                  the numbers, as plain text
 ├── scripts/                  02 prepare, 03 analyse, 04 figures, run_all
 └── src/bev_seasonality/

@@ -191,3 +191,39 @@ def fig_term_bumps(results, path):
     ax.legend(handles=handles, loc="lower right", fontsize=7.5)
     _tidy(ax, xlabel="New Year bump, %", title="Every term, one bar each")
     fig.savefig(path); plt.close(fig)
+
+
+# ------------------------------------------------------------------ fig 6
+def fig_shape_match(match, stability, groups, path):
+    """Which group's year does each brand look like?"""
+    brands = list(match.index)
+    fig, axes = plt.subplots(1, len(brands), figsize=(2.6 * len(brands) + 1.4, 3.4),
+                             sharex=True)
+    axes = np.atleast_1d(axes)
+    y = np.arange(len(groups))[::-1]
+    for ax, b in zip(axes, brands):
+        vals = [float(match.loc[b, g]) for g in groups]
+        best = match.loc[b, "best_match"]
+        colours = [C.GROUP_COLORS[g] if g == best else "#cfcfcf" for g in groups]
+        ax.barh(y, vals, height=0.62, color=colours)
+        ax.axvline(0, lw=0.9, color=C.INK)
+        short = {"fitness_drink": "fitness drinks",
+                 "fitness_ritual": "gym & supplements",
+                 "mainstream_energy": "energy drinks",
+                 "everyday_caffeine": "everyday caffeine",
+                 "sports_hydration": "sports drinks"}
+        pct = stability.loc[b, best] if b in stability.index else np.nan
+        ax.set_title(f"{b}\n\u2192 {short[best]}" +
+                     (f"  ({pct:.0%})" if pct == pct else ""),
+                     loc="left", pad=8, fontsize=9.5)
+        ax.set_xlim(-0.5, 1.0)
+        ax.xaxis.grid(True); ax.yaxis.grid(False)
+        _tidy(ax)
+    axes[0].set_yticks(y, [C.GROUP_LABELS[g] for g in groups], fontsize=8,
+                       color=C.INK)
+    for ax in axes[1:]:
+        ax.set_yticks(y, [""] * len(groups))
+    fig.supxlabel("how much the brand's year looks like that group's year",
+                  color=C.INK_SOFT, fontsize=9, y=-0.02)
+    fig.savefig(path)
+    plt.close(fig)

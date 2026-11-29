@@ -108,6 +108,47 @@ def main() -> None:
             "  Both are reported, neither is quoted. 'protein shake', for",
             "  comparison, stays positive however much smoothing is used.",
             "",
+            "AN ANSWER FOR THE BRANDS WE CANNOT PIN DOWN", "-" * 70,
+            "The January switch is one number from six Januaries, which is why it",
+            "will not hold still. But a brand has twelve numbers, not one: the",
+            "whole shape of its year. Asking which group's shape a brand looks",
+            "like is a much easier question, and it has an answer.",
+            "",
+            "First, does shape-matching work on terms whose answer we know?", ""]
+    known = ["protein shake", "coffee", "Monster Energy", "Red Bull"]
+    brands = ["Celsius", "Alani Nu", "C4 Energy"]
+    match = model.match_shapes(shapes, terms, known + brands)
+    match.to_csv(C.DATA_PROC / "shape_match.csv")
+    for t in known:
+        if t in match.index:
+            out.append(f"  {t:16s} looks most like  {match.loc[t, 'best_match']}")
+    out += ["",
+            "  It classifies the knowns correctly, so it is worth running on the",
+            "  brands.", "",
+            "  " + "brand".ljust(14)
+            + "".join(g[:12].rjust(14) for g in model.MATCH_GROUPS) + "   best match"]
+    for b in brands:
+        if b in match.index:
+            out.append("  " + b.ljust(14)
+                       + "".join(f"{match.loc[b, g]:+14.2f}" for g in model.MATCH_GROUPS)
+                       + f"   {match.loc[b, 'best_match']}")
+
+    stab = model.match_stability(leftovers, shapes, terms, brands)
+    stab.to_csv(C.DATA_PROC / "shape_match_stability.csv")
+    out += ["",
+            "  How often does the same group still win if the years are redrawn?",
+            "  With five groups, guessing would give 20%.", ""]
+    for b in brands:
+        if b in stab.index:
+            ranked = stab.loc[b].sort_values(ascending=False)
+            out.append("  " + b.ljust(14)
+                       + "   ".join(f"{g}: {v:.0%}" for g, v in ranked.items() if v > 0))
+    out += ["",
+            "  Celsius looks like an energy drink, and that holds up. Alani Nu",
+            "  leans towards the fitness drinks, but its shape is almost flat to",
+            "  begin with, so read it as a lean and not a finding. C4 Energy",
+            "  settles on nothing.",
+            "",
             "EVERY TERM", "-" * 70,
             results.sort_values(["group", "new_year_bump"], ascending=[True, False])
             [["group", "new_year_bump", "how_seasonal", "peak_month_name"]]

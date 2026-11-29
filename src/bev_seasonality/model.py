@@ -196,3 +196,69 @@ def confidence(leftovers: pd.DataFrame, terms: pd.DataFrame,
                      "chance_positive": float((draws > 0).mean())})
     out = pd.DataFrame(rows).set_index("group")
     return out.loc[[g for g in C.GROUP_ORDER if g in out.index]]
+
+
+# ----------------------------------------------- an answer when step 3 fails
+# For a brand that grew several-fold inside the sample, the January switch is
+# one number estimated from six Januaries and it will not hold still. But the
+# seasonal shape is twelve numbers, not one, and matching whole shapes is a
+# much easier question than pinning down a single coefficient.
+#
+# So: compare a brand's twelve-month shape against the average shape of each
+# group, using ordinary correlation, and see which it looks like. A brand is
+# left out of its own group's average, so nothing is compared with itself.
+
+MATCH_GROUPS = ["fitness_drink", "fitness_ritual", "mainstream_energy",
+                "everyday_caffeine", "sports_hydration"]
+
+
+def _group_shape(shapes: pd.DataFrame, terms: pd.DataFrame, group: str,
+                 exclude: str | None = None) -> pd.Series:
+    cols = [c for c in shapes.columns
+            if terms["group"].get(c) == group and c != exclude]
+    return shapes[cols].mean(axis=1)
+
+
+def match_shapes(shapes: pd.DataFrame, terms: pd.DataFrame,
+                 brands: list[str]) -> pd.DataFrame:
+    """How much does each brand's year look like each group's year?"""
+    rows = {}
+    for b in brands:
+        if b not in shapes:
+            continue
+        row = {g: float(np.corrcoef(shapes[b],
+                                    _group_shape(shapes, terms, g, exclude=b))[0, 1])
+               for g in MATCH_GROUPS}
+        row["best_match"] = max(MATCH_GROUPS, key=row.get)
+        rows[b] = row
+    return pd.DataFrame(rows).T
+
+
+def match_stability(leftovers: pd.DataFrame, shapes: pd.DataFrame,
+                    terms: pd.DataFrame, brands: list[str],
+                    reps: int = 400) -> pd.DataFrame:
+    """Re-draw the years and see how often the same group still wins.
+
+    With five groups, 20% is what you would get by guessing.
+    """
+    rng = np.random.default_rng(C.BOOT_SEED)
+    rows = {}
+    for b in brands:
+        if b not in leftovers:
+            continue
+        lv = leftovers[b].dropna()
+        years = np.array(sorted({p.year for p in lv.index}))
+        wins, n = {g: 0 for g in MATCH_GROUPS}, 0
+        for _ in range(reps):
+            pick = rng.choice(years, size=len(years), replace=True)
+            sample = pd.concat([lv[lv.index.year == y] for y in pick])
+            m = sample.groupby(sample.index.month).median().reindex(MONTHS)
+            if m.isna().any():
+                continue
+            m = m - m.mean()
+            cors = {g: np.corrcoef(m, _group_shape(shapes, terms, g, exclude=b))[0, 1]
+                    for g in MATCH_GROUPS}
+            wins[max(cors, key=cors.get)] += 1
+            n += 1
+        rows[b] = {g: wins[g] / n for g in MATCH_GROUPS} if n else {}
+    return pd.DataFrame(rows).T
